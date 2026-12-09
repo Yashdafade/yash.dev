@@ -1,6 +1,9 @@
 import React from 'react';
 import { Briefcase, ChevronRight, MapPin } from 'lucide-react';
 import AnimatedCard from '../AnimatedCard';
+import { CAREER_ENTRIES } from '../../data/careerEntries';
+
+const ENTRY_COLORS = { project: 'green', work: 'blue', education: 'yellow' };
 
 const TimelineEntry = ({ period, title, role, location, highlights, technologies, color, delay = 0 }) => {
   const colorStyles = {
@@ -15,7 +18,7 @@ const TimelineEntry = ({ period, title, role, location, highlights, technologies
       <div className={`timeline-dot absolute -left-[9px] top-0 w-4 h-4 rounded-full ${s.dot} ring-4 group-hover:ring-8 transition-all`}></div>
       <div className={`card-hover bg-[#1f2428] p-5 rounded-lg border border-gray-700/60 ${s.border} transition-all shadow-lg`}>
         <div className="flex flex-wrap items-center gap-2 mb-1">
-          <span className={`text-xs font-mono ${s.label} font-medium`}>{period}</span>
+          {period && <span className={`text-xs font-mono ${s.label} font-medium`}>{period}</span>}
           {location && (
             <span className="flex items-center text-[10px] text-gray-500">
               <MapPin size={10} className="mr-0.5" /> {location}
@@ -53,54 +56,15 @@ export default function TimelineView() {
         <h1 className="text-xl md:text-2xl font-bold text-white flex items-center gap-2">
           <Briefcase className="text-cyan-400" /> Career Timeline
         </h1>
-        <p className="text-xs text-gray-500 mt-1">Professional experience & education</p>
+        <p className="text-xs text-gray-500 mt-1">Selected projects, professional experience & education</p>
       </div>
 
       <div className="flex-1 overflow-y-auto p-6">
         <div className="relative border-l-2 border-blue-500/20 ml-3 space-y-10 pb-10">
 
-          <TimelineEntry
-            period="Jan 2025 — Present"
-            title="Tata Consultancy Services (TCS)"
-            role="Prod DBA"
-            location="Pune, India"
-            color="blue"
-            delay={0}
-            highlights={[
-              "Handling Oracle databases on Linux and MS SQL Server instances on Windows across dev, staging, and production environments",
-              "Executing and validating deployment scripts from development teams as part of release workflows; managing backup, recovery, and performance tuning",
-              "Built Power BI dashboards with DAX-based calculated columns and measures to transform raw monitoring data into reporting-ready metrics",
-              "Automated ticketing workflows on ServiceNow and Ivanti, reducing manual triage steps for recurring issue categories"
-            ]}
-            technologies={["Oracle", "MS SQL Server", "Linux", "Windows Server", "Power BI", "ServiceNow", "Ivanti"]}
-          />
-
-          <TimelineEntry
-            period="2024"
-            title="Independent Projects"
-            role="Backend Developer"
-            location="Pune, India"
-            color="green"
-            delay={100}
-            highlights={[
-              "Designed and built a School Management Platform — enrollment, attendance, inventory, billing, library modules with role-based access",
-              "Built an AI attendance system using face embeddings and an NL2SQL chatbot with Gemini embedding + cosine similarity retrieval pipeline"
-            ]}
-            technologies={["Node.js", "Express.js", "React", "Python", "FastAPI", "PostgreSQL", "MongoDB", "Docker"]}
-          />
-
-          <TimelineEntry
-            period="2020 — 2024"
-            title="Government College of Engineering, Amravati"
-            role="B.Tech, Instrumentation Engineering"
-            location="Maharashtra, India"
-            color="yellow"
-            delay={200}
-            highlights={[
-              "CGPA: 8.13 / 10.0",
-              "Self-taught backend development alongside the core curriculum"
-            ]}
-          />
+          {CAREER_ENTRIES.map((entry, index) => (
+            <TimelineEntry key={entry.title} {...entry} color={ENTRY_COLORS[entry.type]} delay={index * 80} />
+          ))}
 
         </div>
       </div>

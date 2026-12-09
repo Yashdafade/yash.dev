@@ -1,4 +1,6 @@
 import React from 'react';
+import { CAREER_ENTRIES } from './careerEntries';
+import { GRID_SIGNAL, SUPABASE_BACKUP } from './featuredProjects';
 import { Info, Braces, FileCode, FileText, Terminal } from 'lucide-react';
 
 // Split out connect.sh content to handle the bash ${} syntax
@@ -9,13 +11,13 @@ const CONNECT_SH_CONTENT = [
   '',
   '# ============================================',
   '#   YASH DAFADE',
-  '#   Data Engineer · DBA · Backend Developer',
+  '#   Data Engineer & Backend Developer',
   '# ============================================',
   '',
   'show_banner() {',
   '  echo "  ╔══════════════════════════════════════╗"',
   '  echo "  ║    YASH DAFADE                       ║"',
-  '  echo "  ║    Data Engineer · DBA · Backend     ║"',
+  '  echo "  ║   Data Engineer · Backend Developer  ║"',
   '  echo "  ║    Oracle · SQL Server · Node.js     ║"',
   '  echo "  ╚══════════════════════════════════════╝"',
   '  echo ""',
@@ -73,13 +75,20 @@ export const RESUME_DATA = {
   "README.md": {
     type: "markdown",
     icon: <Info size={16} className="text-blue-400" />,
-    content: `# Yash Dafade — Data Engineer · DBA · Backend Developer
+    content: `# Yash Dafade — Data Engineer & Backend Developer
 
-> "Production DBA managing Oracle on Linux and MS SQL Server on Windows across multi-environment landscapes. I also build backend systems and AI-integrated applications — REST APIs, microservices, containerized deployments, and LLM/computer-vision integrations. Most of my work outside the day job is self-driven: I take an idea to a deployed, production-grade system to deepen my engineering depth across databases, backend, and data pipelines."
+> I design data pipelines and build database-backed applications. My focus is getting data from source systems into reliable tables, reports, and APIs, backed by hands-on experience running production databases.
 
-### 📍 Profile
+## Selected work
+- **GridSignal:** Architecture case study for an hourly electricity data pipeline, from raw EIA-930 snapshots to validated analytics and an API.
+- **Schoolix:** Backend APIs and database workflows for a school management platform.
+- **MediBill:** Multi-tenant clinic billing with PostgreSQL row-level security and TypeScript Edge Functions.
+
+## Production database experience
+I work as a Production DBA at Tata Consultancy Services, managing Oracle on Linux and SQL Server on Windows. I handle database releases, backup and recovery, performance tuning, and reporting with Power BI.
+
+## Contact
 - **Location:** Pune, India
-- **Role:** Prod DBA @ TCS (Oracle on Linux · MS SQL Server on Windows)
 - **Email:** yashdafade93@gmail.com
 - **GitHub:** github.com/Yashdafade
 - **LinkedIn:** linkedin.com/in/yash-dafade-992ab2209`
@@ -89,11 +98,11 @@ export const RESUME_DATA = {
     type: "json",
     icon: <Braces size={16} className="text-yellow-400" />,
     content: `{
+  "data_engineering": ["ETL Pipelines", "Data Modeling", "SQL Scripting", "Power BI (DAX)", "Reporting Automation"],
   "databases": ["Oracle", "MS SQL Server", "PostgreSQL", "MySQL", "MongoDB", "Supabase"],
   "dba_ops": ["Oracle on Linux", "MS SQL Server on Windows", "Backup & Recovery", "Performance Tuning", "Query Optimization", "Schema Design"],
   "backend": ["Node.js", "Express.js", "Python (FastAPI)", "REST APIs", "Microservices"],
   "ai_llm": ["LLM API Integration", "RAG Pipelines", "Embedding-Based Retrieval", "Prompt Engineering", "QLoRA Fine-Tuning"],
-  "data_engineering": ["ETL Pipelines", "Data Modeling", "SQL Scripting", "Power BI (DAX)", "Reporting Automation"],
   "auth_security": ["JWT", "RBAC", "Input Validation", "AES-256-GCM Field-Level Encryption"],
   "cloud_devops": ["Docker", "GitHub Actions", "CI/CD", "Linux", "Nginx", "AWS Fundamentals"],
   "languages": ["SQL", "PL/SQL", "T-SQL", "JavaScript (ES6+)", "TypeScript", "Python"],
@@ -123,30 +132,34 @@ class Project:
     sub_modules: Optional[List[SubModule]] = None
     repo: Optional[str] = None
 
-@dataclass
-class OpenSourceProject:
-    name: str
-    description: str
-    repo: str
-    highlights: List[str]
-
-
 class ProjectPortfolio:
-    """Personal and team projects — backend systems, AI services, and open-source tooling."""
+    """Data engineering, backend systems, and open-source learning projects."""
 
     @staticmethod
-    def school_management_platform() -> Project:
+    def grid_signal() -> Project:
+        return Project(
+            name="${GRID_SIGNAL.name}",
+            status="${GRID_SIGNAL.status}",
+            stack=${JSON.stringify(GRID_SIGNAL.stack)},
+            description="${GRID_SIGNAL.description}",
+            highlights=[
+${GRID_SIGNAL.stages.map(({ name, detail }) => `                ${JSON.stringify(name + ' — ' + detail)},`).join('\n')}
+            ],
+        )
+
+    @staticmethod
+    def schoolix() -> Project:
         """
-        School Management Platform — Team Project
+        Schoolix — School Management Platform
         3-person team; built core modules for ~5 admin/clerical roles.
         Contains sub-modules: AI Attendance System and NL2SQL Chatbot.
         """
         return Project(
-            name="School Management Platform",
+            name="Schoolix",
             status="Team Project",
             stack=["Node.js", "Express.js", "React.js", "PostgreSQL", "MongoDB",
                    "Python (FastAPI)", "JWT", "LLM APIs", "Docker"],
-            description="3-person team; built core modules — enrollment, attendance, inventory, "
+            description="Three-person team delivering enrollment, attendance, inventory, "
                         "billing, library — with role-based access for ~5 admin/clerical roles, "
                         "replacing manual processes with daily-use digital workflows.",
             highlights=[
@@ -186,7 +199,7 @@ class ProjectPortfolio:
             highlights=[
                 "Designed PostgreSQL schema with row-level security (RLS) for multi-tenant clinic billing",
                 "Implemented AES-256-GCM field-level encryption with per-owner AAD binding and key versioning",
-                "Used Supabase Edge Functions (Deno/TypeScript) as the API layer instead of traditional Node.js/Express",
+                "Built the billing API with Supabase Edge Functions (Deno/TypeScript)",
             ],
         )
 
@@ -211,19 +224,17 @@ class ProjectPortfolio:
         )
 
     @staticmethod
-    def open_source_projects() -> List[OpenSourceProject]:
-        return [
-            OpenSourceProject(
-                name="supabase-github-backup",
-                description="Automated Supabase backup via GitHub Actions. Exports the Auth/GoTrue "
-                            "schema alongside table data; restore script remaps UUIDs.",
-                repo="github.com/Yashdafade/supabase-github-backup",
-                highlights=[
-                    "Exports Auth/GoTrue schema often missed by standard tooling",
-                    "Restore script remaps UUIDs to preserve foreign keys",
-                ],
-            ),
-        ]
+    def supabase_backup_manager() -> Project:
+        return Project(
+            name="${SUPABASE_BACKUP.name}",
+            status="${SUPABASE_BACKUP.status}",
+            stack=${JSON.stringify(SUPABASE_BACKUP.stack)},
+            description="${SUPABASE_BACKUP.description}",
+            highlights=[
+${SUPABASE_BACKUP.highlights.map(highlight => `                ${JSON.stringify(highlight)},`).join('\n')}
+            ],
+            repo="${SUPABASE_BACKUP.repo}",
+        )
 `
   },
 
@@ -234,61 +245,16 @@ class ProjectPortfolio:
 
 interface TimelineEntry {
   period: string;
-  company: string;
+  title: string;
   role: string;
-  location: string;
+  location?: string;
   type: 'work' | 'project' | 'education';
   highlights: string[];
   technologies?: string[];
 }
 
 const CareerTimeline: React.FC = () => {
-  const entries: TimelineEntry[] = [
-    {
-      period: "Jan 2025 — Present",
-      company: "Tata Consultancy Services (TCS)",
-      role: "Prod DBA",
-      location: "Pune, India",
-      type: "work",
-      highlights: [
-        "Handling Oracle databases on Linux and MS SQL Server instances on Windows across "
-        "dev, staging, and production environments",
-        "Executing and validating deployment scripts from development teams as part of "
-        "release workflows; managing backup, recovery, and performance tuning",
-        "Built Power BI dashboards with DAX-based calculated columns and measures to transform "
-        "raw monitoring data into reporting-ready metrics",
-        "Automated ticketing workflows on ServiceNow and Ivanti, reducing manual triage steps "
-        "for recurring issue categories"
-      ]
-    },
-    {
-      period: "2024",
-      company: "Independent Projects",
-      role: "Backend Developer",
-      location: "Pune, India",
-      type: "project",
-      highlights: [
-        "Designed and built a School Management Platform — enrollment, attendance, "
-        "inventory, billing, library modules with role-based access",
-        "Built an AI attendance system using face embeddings and an NL2SQL chatbot "
-        "with Gemini embedding + cosine similarity retrieval"
-      ],
-      technologies: [
-        "Node.js", "Express.js", "React", "Python", "FastAPI", "PostgreSQL", "MongoDB", "Docker"
-      ]
-    },
-    {
-      period: "2020 — 2024",
-      company: "Government College of Engineering, Amravati",
-      role: "B.Tech, Instrumentation Engineering",
-      location: "Maharashtra, India",
-      type: "education",
-      highlights: [
-        "CGPA: 8.13 / 10.0",
-        "Self-taught backend development alongside the core curriculum"
-      ]
-    }
-  ];
+  const entries: TimelineEntry[] = ${JSON.stringify(CAREER_ENTRIES, null, 2).replaceAll('\n', '\n  ')};
 
   return <TimelineRenderer entries={entries} />;
 };

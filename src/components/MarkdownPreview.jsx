@@ -10,7 +10,7 @@ const renderInline = (text) => {
   });
 };
 
-export default function MarkdownPreview({ content }) {
+export default function MarkdownPreview({ content, children }) {
   const lines = content.split('\n');
   return (
     <div className="p-4 md:p-8 h-full overflow-y-auto font-sans text-gray-300 pb-20 content-enter">
@@ -37,6 +37,7 @@ export default function MarkdownPreview({ content }) {
         }
         return <p key={i} className="min-h-[1.5em] text-sm md:text-base leading-relaxed">{renderInline(line)}</p>;
       })}
+      {children}
     </div>
   );
 }

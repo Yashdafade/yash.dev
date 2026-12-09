@@ -120,7 +120,18 @@ export default function App() {
         case 'connect.sh':
           return <ContactView />;
         default:
-          return <MarkdownPreview content={RESUME_DATA[activeFile].content} />;
+          return (
+            <MarkdownPreview content={RESUME_DATA[activeFile].content}>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <button type="button" onClick={() => handleFileClick('projects.py')} className="rounded-md bg-teal-300 px-4 py-2 text-sm font-semibold text-teal-950 hover:bg-teal-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-300">
+                  Explore GridSignal & projects
+                </button>
+                <button type="button" onClick={() => handleFileClick('connect.sh')} className="rounded-md border border-gray-500 px-4 py-2 text-sm font-semibold text-gray-200 hover:bg-gray-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-300">
+                  Get in touch
+                </button>
+              </div>
+            </MarkdownPreview>
+          );
       }
     }
 

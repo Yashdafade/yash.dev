@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Bot, Send, User, Loader2, Sparkles, MessageSquare, ArrowLeft } from 'lucide-react';
 import { track } from '@vercel/analytics';
+import { GRID_SIGNAL, SUPABASE_BACKUP } from '../data/featuredProjects';
 
 const API_KEY = import.meta.env.VITE_GEMINI_API_KEY;
 const API_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent';
@@ -102,6 +103,7 @@ SECURITY & BOUNDARIES:
 
 CANDIDATE PROFILE:
 - Name: Yash Dafade
+- Portfolio focus: Data Engineering and Backend Development, backed by production database administration experience.
 - Current Role: Prod DBA at Tata Consultancy Services (TCS) (Jan 2025 – Present, Pune, India)
 - Day-to-day: Handling Oracle databases on Linux and MS SQL Server instances on Windows across dev, staging, and production environments.
 - Total Professional Experience: **${expDuration}** (since January 2025).
@@ -122,7 +124,9 @@ SKILLS BREAKDOWN:
 - Languages: SQL, PL/SQL, T-SQL, JavaScript (ES6+), TypeScript, Python.
 
 KEY PROJECTS:
-1. School Management Platform (Team Project):
+- GridSignal (${GRID_SIGNAL.status}): ${GRID_SIGNAL.description}
+   - Pipeline stack: ${GRID_SIGNAL.stack.join(', ')}. Describe the architecture without claiming deployment or measured results.
+1. Schoolix (School Management Platform, Team Project):
    - Multi-role admin platform (enrollment, attendance, inventory, billing, library).
    - AI Attendance System: Face embeddings (~96% accuracy, sub-second latency) rebuilt with FastAPI/OpenCV.
    - NL2SQL Chatbot: Natural-language database queries using Gemini embeddings + cosine similarity RAG pipeline with role-aware SQL scoping.
@@ -132,8 +136,9 @@ KEY PROJECTS:
 3. TelcoBot-QLoRA (TCS x AMD AI Hackathon 2026):
    - Fine-tuned Qwen2.5-1.5B-Instruct on 20k telecom support conversations using QLoRA on AMD MI300X (ROCm).
    - Achieved ROUGE-1 +41% and ROUGE-2 +146% improvements over base model.
-4. Open Source Tooling:
-   - supabase-github-backup: Automated Supabase Auth/GoTrue schema & data backup via GitHub Actions.
+4. ${SUPABASE_BACKUP.name} (${SUPABASE_BACKUP.status}):
+   - ${SUPABASE_BACKUP.highlights.join(' ')}
+   - GitHub: ${SUPABASE_BACKUP.repo}
 
 EXPERIENCE DETAILS:
 - TCS (Jan 2025–Present, ${expDuration}): Prod DBA handling Oracle on Linux and MS SQL Server on Windows across dev/staging/prod; executing and validating deployment scripts; managing backup, recovery, and performance tuning; authored Power BI dashboards (DAX metrics); automated ticketing workflows on ServiceNow/Ivanti.

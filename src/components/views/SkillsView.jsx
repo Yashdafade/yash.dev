@@ -1,5 +1,5 @@
 import React from 'react';
-import { Braces, Server, Monitor, Brain, Database, Cloud, Shield, Code, BookOpen, HardDrive } from 'lucide-react';
+import { Braces, Server, Monitor, Brain, Database, Cloud, Shield, Code, BookOpen, HardDrive, GitBranch } from 'lucide-react';
 import AnimatedCard from '../AnimatedCard';
 
 const SkillTag = ({ children, color = 'gray' }) => {
@@ -28,11 +28,28 @@ export default function SkillsView() {
         <h1 className="text-xl md:text-2xl font-bold text-white flex items-center gap-2">
           <Braces className="text-yellow-400" /> Technical Capabilities
         </h1>
-        <p className="text-xs text-gray-500 mt-1">Hover over tags to interact</p>
       </div>
 
       <div className="flex-1 overflow-y-auto p-6">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 pb-10">
+
+          <AnimatedCard>
+            <div className="card-hover h-full rounded-lg border border-gray-700/60 bg-[#1f2428] p-5 hover:border-cyan-500/50">
+              <div className="mb-4 flex items-center gap-3">
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-cyan-500/10">
+                  <GitBranch size={20} className="text-cyan-400" />
+                </div>
+                <h2 className="text-base font-bold text-white">Data Engineering</h2>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                <SkillTag color="cyan">ETL Pipelines</SkillTag>
+                <SkillTag color="cyan">Data Modeling</SkillTag>
+                <SkillTag color="yellow">SQL Scripting</SkillTag>
+                <SkillTag color="blue">Power BI / DAX</SkillTag>
+                <SkillTag color="blue">Reporting Automation</SkillTag>
+              </div>
+            </div>
+          </AnimatedCard>
 
           <AnimatedCard delay={0}>
             <div className="card-hover bg-[#1f2428] border border-gray-700/60 rounded-lg p-5 hover:border-green-500/50 h-full flex flex-col justify-between">
