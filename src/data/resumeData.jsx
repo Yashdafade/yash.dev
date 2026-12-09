@@ -1,5 +1,5 @@
 import React from 'react';
-import { CAREER_ENTRIES } from './careerEntries';
+import { CAREER_ENTRIES, SELECTED_PROJECTS } from './careerEntries';
 import { GRID_SIGNAL, SUPABASE_BACKUP } from './featuredProjects';
 import { Info, Braces, FileCode, FileText, Terminal } from 'lucide-react';
 
@@ -244,7 +244,7 @@ ${SUPABASE_BACKUP.highlights.map(highlight => `                ${JSON.stringify(
     content: `import React from 'react';
 
 interface TimelineEntry {
-  period: string;
+  period?: string;
   title: string;
   role: string;
   location?: string;
@@ -254,9 +254,10 @@ interface TimelineEntry {
 }
 
 const CareerTimeline: React.FC = () => {
-  const entries: TimelineEntry[] = ${JSON.stringify(CAREER_ENTRIES, null, 2).replaceAll('\n', '\n  ')};
+  const projects: TimelineEntry[] = ${JSON.stringify(SELECTED_PROJECTS, null, 2).replaceAll('\n', '\n  ')};
+  const careerHistory: TimelineEntry[] = ${JSON.stringify(CAREER_ENTRIES, null, 2).replaceAll('\n', '\n  ')};
 
-  return <TimelineRenderer entries={entries} />;
+  return <CareerView projects={projects} careerHistory={careerHistory} />;
 };
 
 export default CareerTimeline;`

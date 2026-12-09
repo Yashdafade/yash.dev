@@ -1,11 +1,11 @@
 import React from 'react';
 import { Briefcase, ChevronRight, MapPin } from 'lucide-react';
 import AnimatedCard from '../AnimatedCard';
-import { CAREER_ENTRIES } from '../../data/careerEntries';
+import { CAREER_ENTRIES, SELECTED_PROJECTS } from '../../data/careerEntries';
 
 const ENTRY_COLORS = { project: 'green', work: 'blue', education: 'yellow' };
 
-const TimelineEntry = ({ period, title, role, location, highlights, technologies, color, delay = 0 }) => {
+const CareerCard = ({ period, title, role, location, highlights, technologies, color, onTimeline = false }) => {
   const colorStyles = {
     blue: { dot: 'bg-blue-500 ring-blue-500/20', border: 'hover:border-blue-500/50', label: 'text-blue-400' },
     green: { dot: 'bg-green-500 ring-green-500/20', border: 'hover:border-green-500/50', label: 'text-green-400' },
@@ -14,17 +14,19 @@ const TimelineEntry = ({ period, title, role, location, highlights, technologies
   const s = colorStyles[color];
 
   return (
-    <AnimatedCard delay={delay} className="relative pl-8 group">
-      <div className={`timeline-dot absolute -left-[9px] top-0 w-4 h-4 rounded-full ${s.dot} ring-4 group-hover:ring-8 transition-all`}></div>
+    <AnimatedCard className={onTimeline ? 'relative pl-4 md:pl-8 group' : ''}>
+      {onTimeline && <div aria-hidden="true" className={`timeline-dot absolute -left-[9px] top-5 w-4 h-4 rounded-full ${s.dot} ring-4 group-hover:ring-8 transition-all`} />}
       <div className={`card-hover bg-[#1f2428] p-5 rounded-lg border border-gray-700/60 ${s.border} transition-all shadow-lg`}>
-        <div className="flex flex-wrap items-center gap-2 mb-1">
-          {period && <span className={`text-xs font-mono ${s.label} font-medium`}>{period}</span>}
-          {location && (
-            <span className="flex items-center text-[10px] text-gray-500">
-              <MapPin size={10} className="mr-0.5" /> {location}
-            </span>
-          )}
-        </div>
+        {(period || location) && (
+          <div className="flex flex-wrap items-center gap-2 mb-1">
+            {period && <span className={`text-xs font-mono ${s.label} font-medium`}>{period}</span>}
+            {location && (
+              <span className="flex items-center text-[10px] text-gray-400">
+                <MapPin size={10} aria-hidden="true" className="mr-0.5" /> {location}
+              </span>
+            )}
+          </div>
+        )}
         <h3 className="text-base md:text-lg font-bold text-white mt-1">{title}</h3>
         <p className="text-xs md:text-sm text-gray-400 mb-3">{role}</p>
         {highlights.length > 0 && (
@@ -56,17 +58,28 @@ export default function TimelineView() {
         <h1 className="text-xl md:text-2xl font-bold text-white flex items-center gap-2">
           <Briefcase className="text-cyan-400" /> Career Timeline
         </h1>
-        <p className="text-xs text-gray-500 mt-1">Selected projects, professional experience & education</p>
       </div>
 
-      <div className="flex-1 overflow-y-auto p-6">
-        <div className="relative border-l-2 border-blue-500/20 ml-3 space-y-10 pb-10">
+      <div className="flex-1 overflow-y-auto space-y-8 p-4 pb-16 md:p-6 md:pb-16">
+        <section aria-labelledby="selected-career-projects">
+          <h2 id="selected-career-projects" className="mb-3 text-sm font-semibold text-white">Selected Projects</h2>
+          <div className="grid gap-3 xl:grid-cols-2">
+            {SELECTED_PROJECTS.map(entry => (
+              <CareerCard key={entry.title} {...entry} color={ENTRY_COLORS[entry.type]} />
+            ))}
+          </div>
+        </section>
 
-          {CAREER_ENTRIES.map((entry, index) => (
-            <TimelineEntry key={entry.title} {...entry} color={ENTRY_COLORS[entry.type]} delay={index * 80} />
-          ))}
-
-        </div>
+        <section aria-labelledby="work-and-education">
+          <h2 id="work-and-education" className="mb-3 text-sm font-semibold text-white">Work & Education</h2>
+          <ol className="ml-2 space-y-4 border-l-2 border-blue-500/20">
+            {CAREER_ENTRIES.map(entry => (
+              <li key={entry.title}>
+                <CareerCard {...entry} color={ENTRY_COLORS[entry.type]} onTimeline />
+              </li>
+            ))}
+          </ol>
+        </section>
       </div>
     </div>
   );

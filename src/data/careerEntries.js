@@ -1,4 +1,4 @@
-export const CAREER_ENTRIES = [
+export const SELECTED_PROJECTS = [
   {
     period: '2024',
     title: 'Schoolix',
@@ -12,7 +12,6 @@ export const CAREER_ENTRIES = [
     technologies: ['Node.js', 'Express.js', 'PostgreSQL', 'MongoDB', 'Python', 'FastAPI'],
   },
   {
-    period: '',
     title: 'MediBill',
     role: 'Personal project',
     type: 'project',
@@ -22,6 +21,9 @@ export const CAREER_ENTRIES = [
     ],
     technologies: ['PostgreSQL', 'Supabase', 'TypeScript', 'React'],
   },
+];
+
+export const CAREER_ENTRIES = [
   {
     period: 'Jan 2025 — Present',
     title: 'Tata Consultancy Services (TCS)',
