@@ -1,6 +1,6 @@
 # yash.dev
 
-A holding page for Yash Dafade’s website. It uses static HTML and a CSS repair animation with reduced-motion support.
+Yash Dafade’s portfolio for data engineering and backend development. The Vite build serves the static portfolio, résumé, and downloadable PDF.
 
 ```sh
 npm ci
