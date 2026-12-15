@@ -28,6 +28,7 @@ export default function SignalPointer({ siteRef }) {
       activeTarget = null;
       delete site.dataset.pointerActive;
       delete cursor.dataset.visible;
+      delete cursor.dataset.pressed;
       window.cancelAnimationFrame(frame);
       frame = 0;
     }
@@ -65,8 +66,19 @@ export default function SignalPointer({ siteRef }) {
       if (event.key === 'Tab') hide();
     }
 
+    function press(event) {
+      if (activeTarget && event.pointerType === 'mouse') cursor.dataset.pressed = 'true';
+    }
+
+    function release() {
+      delete cursor.dataset.pressed;
+    }
+
     site.addEventListener('pointermove', move);
+    site.addEventListener('pointerdown', press);
     site.addEventListener('pointerleave', hide);
+    window.addEventListener('pointerup', release);
+    window.addEventListener('pointercancel', release);
     window.addEventListener('scroll', hide, { passive: true });
     window.addEventListener('blur', hide);
     window.addEventListener('keydown', resetOnKeyboard);
@@ -75,7 +87,10 @@ export default function SignalPointer({ siteRef }) {
     return () => {
       hide();
       site.removeEventListener('pointermove', move);
+      site.removeEventListener('pointerdown', press);
       site.removeEventListener('pointerleave', hide);
+      window.removeEventListener('pointerup', release);
+      window.removeEventListener('pointercancel', release);
       window.removeEventListener('scroll', hide);
       window.removeEventListener('blur', hide);
       window.removeEventListener('keydown', resetOnKeyboard);

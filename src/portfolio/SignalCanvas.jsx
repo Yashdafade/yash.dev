@@ -23,7 +23,7 @@ function makePlate(index) {
   sheet.rotateX(-Math.PI / 2);
 
   const surface = new THREE.MeshBasicMaterial({
-    color: 0x203950, transparent: true, opacity: 0.78,
+    color: 0x322e29, transparent: true, opacity: 0.82,
     side: THREE.DoubleSide, depthWrite: false,
   });
   group.add(new THREE.Mesh(sheet, surface));
@@ -40,11 +40,11 @@ function makePlate(index) {
     const z = -plotDepth / 2 + plotDepth * row / 7;
     addLine(-plotWidth / 2, z, plotWidth / 2, z);
   }
-  const gridInk = new THREE.LineBasicMaterial({ color: 0x7cabc4, transparent: true, opacity: 0.46 });
+  const gridInk = new THREE.LineBasicMaterial({ color: 0xb6a99a, transparent: true, opacity: 0.46 });
   group.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(grid), gridInk));
 
   const curve = illustrativeCurve.map((_, sample) => signalPoint(sample, index >= 2));
-  const traceInk = new THREE.LineBasicMaterial({ color: 0xb3cfdf });
+  const traceInk = new THREE.LineBasicMaterial({ color: 0xe2d8c8 });
   group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(curve), traceInk));
 
   const node = new THREE.Mesh(
@@ -58,7 +58,7 @@ function makePlate(index) {
     [-plotWidth / 2, -plotDepth / 2], [plotWidth / 2, -plotDepth / 2],
     [plotWidth / 2, plotDepth / 2], [-plotWidth / 2, plotDepth / 2],
   ].map(([x, z]) => new THREE.Vector3(x, 0.017, z));
-  const edgeInk = new THREE.LineBasicMaterial({ color: 0x8daec1, transparent: true, opacity: 0.65 });
+  const edgeInk = new THREE.LineBasicMaterial({ color: 0xc6b9aa, transparent: true, opacity: 0.65 });
   group.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(edge), edgeInk));
 
   return { group, node, surface, gridInk, traceInk, edgeInk };
@@ -108,16 +108,23 @@ export default function SignalCanvas() {
     path.frustumCulled = false;
     model.add(path);
 
-    const stageOffset = new THREE.Color(0x203950);
-    const stageHighlight = new THREE.Color(0x315771);
-    const traceIdle = new THREE.Color(0xaac3d3);
+    const packet = new THREE.Mesh(
+      new THREE.BoxGeometry(0.36, 0.12, 0.32),
+      new THREE.MeshBasicMaterial({ color: signalInk }),
+    );
+    packet.rotation.y = Math.PI / 4;
+    model.add(packet);
+    const packetStart = new THREE.Vector3();
+    const packetEnd = new THREE.Vector3();
+
+    const stageOffset = new THREE.Color(0x322e29);
+    const stageHighlight = new THREE.Color(0x624333);
+    const traceIdle = new THREE.Color(0xcac0af);
     const traceActive = new THREE.Color(signalInk);
-    const hero = figure.dataset.signalMode === 'hero';
     const pointer = { x: 0, y: 0 };
     let frameId = 0;
     let visible = true;
     let lost = false;
-    let scrollDepth = 0;
     let displayedStage = 0;
     let firstFrame = true;
 
@@ -131,8 +138,8 @@ export default function SignalCanvas() {
       frameId = 0;
       const motion = !media.matches;
       const phase = Number(figure.dataset.signalStage) || 0;
+      const progress = motion ? Number(figure.dataset.signalProgress ?? phase) : phase;
       const tension = firstFrame || !motion ? 1 : 0.15;
-      const depth = motion ? scrollDepth : 0;
       let approaching = false;
 
       const ease = (value, target) => {
@@ -141,15 +148,17 @@ export default function SignalCanvas() {
         return THREE.MathUtils.lerp(value, target, tension);
       };
 
-      displayedStage = ease(displayedStage, phase);
-      model.rotation.x = ease(model.rotation.x, motion ? pointer.y * 0.13 + depth * 0.11 : 0);
-      model.rotation.y = ease(model.rotation.y, motion ? pointer.x * 0.23 - depth * 0.26 : 0);
-      camera.zoom = ease(camera.zoom, 1 + depth * 0.19);
+      displayedStage = ease(displayedStage, progress);
+      const depth = motion ? displayedStage / (plates.length - 1) : 0;
+      model.rotation.x = ease(model.rotation.x, motion ? pointer.y * 0.19 + depth * 0.18 : 0);
+      model.rotation.y = ease(model.rotation.y, motion ? pointer.x * 0.3 - depth * 0.44 : 0);
+      const framing = camera.aspect > 1.85 ? 1.26 : 1.1;
+      camera.zoom = ease(camera.zoom, framing + depth * 0.15);
       camera.updateProjectionMatrix();
 
       plates.forEach(({ group, node, surface, gridInk, traceInk, edgeInk }, index) => {
         const active = Math.max(0, 1 - Math.abs(index - displayedStage));
-        const spread = hero ? 0.96 + depth * 0.18 : 1.02 + displayedStage * 0.095;
+        const spread = 1.02 + displayedStage * 0.095;
         group.position.x = ease(group.position.x, (index - 1.5) * -0.22 + active * 0.74);
         group.position.y = ease(group.position.y, (1.5 - index) * spread);
         group.position.z = ease(group.position.z, (index - 1.5) * 0.13 + active * 0.27);
@@ -160,6 +169,11 @@ export default function SignalCanvas() {
         node.scale.setScalar(0.86 + active * 0.43);
         pathPoints.setXYZ(index, group.position.x + node.position.x, group.position.y + node.position.y, group.position.z + node.position.z);
       });
+      const from = Math.floor(displayedStage);
+      const to = Math.min(plates.length - 1, from + 1);
+      packet.position.copy(packetStart.fromBufferAttribute(pathPoints, from))
+        .lerp(packetEnd.fromBufferAttribute(pathPoints, to), displayedStage - from);
+      packet.position.y += 0.11;
       pathPoints.needsUpdate = true;
       renderer.render(scene, camera);
       if (firstFrame) figure.dataset.canvasReady = 'true';
@@ -177,17 +191,6 @@ export default function SignalCanvas() {
       camera.lookAt(0, 0, 0);
       camera.updateProjectionMatrix();
       renderer.setSize(width, height, false);
-      invalidate();
-    }
-
-    function scroll() {
-      if (!visible || media.matches) return;
-      if (hero) {
-        const rect = figure.getBoundingClientRect();
-        scrollDepth = THREE.MathUtils.clamp(1 - Math.max(0, rect.top) / (window.innerHeight * 0.42), 0, 1);
-      } else {
-        scrollDepth = (Number(figure.dataset.signalStage) || 0) / (phases.length - 1);
-      }
       invalidate();
     }
 
@@ -220,17 +223,13 @@ export default function SignalCanvas() {
 
     const intersection = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
-      if (visible) {
-        scroll();
-        invalidate();
-      }
+      if (visible) invalidate();
     });
-    const stageObserver = new MutationObserver(scroll);
+    const stageObserver = new MutationObserver(invalidate);
     const resizeObserver = new ResizeObserver(resize);
     intersection.observe(figure);
     resizeObserver.observe(figure);
-    stageObserver.observe(figure, { attributes: true, attributeFilter: ['data-signal-stage'] });
-    window.addEventListener('scroll', scroll, { passive: true });
+    stageObserver.observe(figure, { attributes: true, attributeFilter: ['data-signal-stage', 'data-signal-progress'] });
     media.addEventListener('change', releasePointer);
     figure.addEventListener('pointermove', aim);
     figure.addEventListener('pointerleave', releasePointer);
@@ -243,7 +242,6 @@ export default function SignalCanvas() {
       intersection.disconnect();
       stageObserver.disconnect();
       resizeObserver.disconnect();
-      window.removeEventListener('scroll', scroll);
       media.removeEventListener('change', releasePointer);
       figure.removeEventListener('pointermove', aim);
       figure.removeEventListener('pointerleave', releasePointer);

@@ -5,6 +5,7 @@ import { formatDemand, originalReading, phases, revisedReading } from './signalD
 
 export default function ScrollStations() {
   const mainRef = useRef(null);
+  const figureRef = useRef(null);
   const [activeStage, setActiveStage] = useState(0);
 
   useEffect(() => {
@@ -15,8 +16,17 @@ export default function ScrollStations() {
     function updateStage() {
       frame = 0;
       const marker = window.innerHeight * 0.56;
-      const index = stations.findLastIndex(station => station.getBoundingClientRect().top <= marker);
-      setActiveStage(Math.max(0, index));
+      const offsets = stations.map(station => station.getBoundingClientRect().top);
+      const index = Math.max(0, offsets.findLastIndex(top => top <= marker));
+      setActiveStage(index);
+
+      // Move to the next plate just before that station's text reaches the reading line.
+      const next = offsets[index + 1];
+      const travel = next === undefined ? 0 : Math.max(0, Math.min(1, 1 - (next - marker) / 100));
+      const progress = (index + travel).toFixed(2);
+      if (figureRef.current.dataset.signalProgress !== progress) {
+        figureRef.current.dataset.signalProgress = progress;
+      }
     }
 
     function scheduleUpdate() {
@@ -40,7 +50,7 @@ export default function ScrollStations() {
           <span>Reading lineage</span>
           <span>Stage {activeStage + 1} of {phases.length}</span>
         </div>
-        <SignalFigure stage={activeStage} mode="case" />
+        <SignalFigure stage={activeStage} host={figureRef} />
         <figcaption>
           <nav className="lineage-nav" aria-label="Jump to a pipeline stage">
             {phases.map((phase, index) => (

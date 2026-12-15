@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { illustrativeCurve, phases } from './signalData';
 
 const SignalCanvas = lazy(() => import('./SignalCanvas'));
@@ -17,8 +17,7 @@ function StaticSignal() {
   );
 }
 
-export default function SignalFigure({ stage = 0, mode = 'hero' }) {
-  const host = useRef(null);
+export default function SignalFigure({ stage, host }) {
   const [loadScene, setLoadScene] = useState(false);
 
   useEffect(() => {
@@ -31,10 +30,10 @@ export default function SignalFigure({ stage = 0, mode = 'hero' }) {
 
     observer.observe(host.current);
     return () => observer.disconnect();
-  }, []);
+  }, [host]);
 
   return (
-    <div className="signal-figure" data-signal-mode={mode} data-signal-stage={stage} ref={host} aria-hidden="true">
+    <div className="signal-figure" data-signal-stage={stage} ref={host} aria-hidden="true">
       <StaticSignal />
       {loadScene && <Suspense fallback={null}><SignalCanvas /></Suspense>}
     </div>
