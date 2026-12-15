@@ -47,8 +47,9 @@ export default function CorrectionCase() {
       <div className="site-shell correction-layout">
         <header className="case-heading">
           <div>
-            <p className="kicker">GridSignal · Architecture case study</p>
-            <h2 id="correction-heading">One hour.<br />Two readings.</h2>
+            <p className="kicker">Architecture case study · Electricity demand</p>
+            <h1 id="correction-heading">GridSignal</h1>
+            <p className="case-title">One hour. Two readings.</p>
           </div>
           <div className="case-context">
             <p className="case-lede">A grid operator corrects yesterday’s electricity demand. Follow the revision from the source to the API.</p>
@@ -98,7 +99,7 @@ export default function CorrectionCase() {
             <p>{phase.detail}</p>
           </div>
           <div className="instrument-footer">
-            <button type="button" className="site-button primary-button" aria-disabled={running} onClick={startReplay} data-signal-cursor="Run replay" data-cursor-mode="open">
+            <button type="button" className="site-button primary-button" aria-disabled={running} onClick={startReplay} data-signal-cursor="Run replay" data-cursor-mode="play">
               <Play size={16} aria-hidden="true" /> {running ? 'Replaying…' : 'Replay correction'}
             </button>
             <p role="status">{finished ? 'Correction published. One warehouse row updated.' : running ? 'Replaying through the pipeline.' : ''}</p>
