@@ -1,4 +1,4 @@
-# 💻 yash.dev — VS Code Portfolio
+# yash.dev
 
 ![React](https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=61DAFB)
 ![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat&logo=vite&logoColor=white)
@@ -12,7 +12,7 @@ A developer portfolio built to look and feel exactly like Visual Studio Code —
 
 ## What's Inside
 
-The portfolio is structured as a VS Code workspace. Each "file" in the explorer maps to a section of my profile:
+The original VS Code workspace is available from **Editor view** or at `/?view=editor`. Each "file" in the explorer maps to a section of my profile:
 
 - `README.md` — Profile overview, career goal, core stack
 - `skills.json` — Technical skills rendered as interactive cards

@@ -136,7 +136,7 @@ function renderFormattedText(text) {
   return <div className="space-y-2 text-gray-200 text-xs md:text-sm leading-relaxed text-justify sm:text-left break-words">{elements}</div>;
 }
 
-function LiveChatPanel({ compact, onCloseChat, onUnavailable }) {
+function LiveChatPanel({ compact, onCloseChat, onUnavailable, showVisitorPrompt }) {
   const [visitorName, setVisitorName] = useState(() => {
     if (typeof window === 'undefined') return '';
     const stored = localStorage.getItem('emmet_visitor_name');
@@ -295,7 +295,7 @@ function LiveChatPanel({ compact, onCloseChat, onUnavailable }) {
 
   const content = (
     <>
-      {showModal && (
+      {showVisitorPrompt && showModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fadeIn">
           <div className="w-full max-w-sm bg-[#1e1e1e] border border-[#333] rounded-xl p-5 shadow-2xl space-y-4">
             <div className="flex items-center gap-3">
@@ -441,7 +441,7 @@ function LiveChatPanel({ compact, onCloseChat, onUnavailable }) {
   );
 }
 
-export default function AIChatPanel({ active, compact, onCloseChat }) {
+export default function AIChatPanel({ active, compact, onCloseChat, showVisitorPrompt = true }) {
   const [available, setAvailable] = useState(null);
 
   useEffect(() => {
@@ -461,7 +461,7 @@ export default function AIChatPanel({ active, compact, onCloseChat }) {
   }, [active]);
 
   if (available) {
-    return <LiveChatPanel compact={compact} onCloseChat={onCloseChat} onUnavailable={() => setAvailable(false)} />;
+    return <LiveChatPanel compact={compact} onCloseChat={onCloseChat} onUnavailable={() => setAvailable(false)} showVisitorPrompt={showVisitorPrompt} />;
   }
 
   return (

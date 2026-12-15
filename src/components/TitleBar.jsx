@@ -1,10 +1,13 @@
 import React from 'react';
-import { Menu, Search, Minimize2, Maximize2, X } from 'lucide-react';
+import { ArrowLeft, Menu, Search, Minimize2, Maximize2, X } from 'lucide-react';
 
 export default function TitleBar({ isSidebarOpen, setSidebarOpen }) {
   return (
     <div className="h-10 md:h-8 bg-[#1e1e1e] flex items-center justify-between px-2 select-none border-b border-[#2d2d2d] shrink-0 z-50">
       <div className="flex items-center space-x-2 ml-1 md:ml-2">
+        <a href="/" className="flex items-center gap-1 rounded p-1 text-xs text-blue-300" aria-label="Back to portfolio homepage">
+          <ArrowLeft size={14} aria-hidden="true" /> Home
+        </a>
         <button
           onClick={() => setSidebarOpen(!isSidebarOpen)}
           className="md:hidden p-1 hover:bg-gray-700 rounded text-gray-400 transition-colors"
