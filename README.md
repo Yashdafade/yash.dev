@@ -49,3 +49,29 @@ npm run dev
 ```
 
 Open http://localhost:5173
+
+## Portfolio chat on Vercel
+
+The browser calls `/api/chat`. The Vercel Function holds the profile prompt and
+calls Gemini. Chat starts off. The portfolio remains available while it is off.
+
+Before turning chat on in Production:
+
+1. In the Vercel project, open **Firewall → Configure → New Rule**. Choose the
+   `@vercel/firewall` condition and set the rate limit ID to `portfolio-chat`.
+   Set a fixed window of 60 seconds, 10 requests per client IP, then **Rate Limit**
+   (HTTP 429). Review and publish the rule. The function denies chat requests
+   if the rule is missing or the check fails.
+2. Set a fresh, server-only `GEMINI_API_KEY` as a **Secret** for Production.
+   Restrict the key to the Generative Language API in Google Cloud where supported.
+   Enable Vercel’s automatic system variables so the function can verify it is
+   running in Production and identify its deployment hostname.
+3. Set Production `CHAT_ENABLED=true` and redeploy. Verify that normal questions
+   succeed, the rate limit returns 429, and the frontend bundle contains no
+   credentials. Remove or set `CHAT_ENABLED=false` and redeploy to turn chat off.
+
+Chat messages are sent to Gemini through the function. The portfolio does not
+forward chat transcripts to Telegram or analytics.
+
+Run `node --test test/chat.test.js` to exercise the server protections without a
+live key.

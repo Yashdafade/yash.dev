@@ -89,12 +89,10 @@ export default function App() {
     setContentKey(k => k + 1);
   };
 
-  // Close sidebar when switching to chat
-  useEffect(() => {
-    if (sidebarMode === 'chat') {
-      setSidebarOpen(false);
-    }
-  }, [sidebarMode]);
+  const changeSidebarMode = (mode) => {
+    setSidebarMode(mode);
+    if (mode === 'chat') setSidebarOpen(false);
+  };
 
   // Render the correct view for the active file
   const renderContent = () => {
@@ -156,7 +154,7 @@ export default function App() {
 
           <ActivityBar
             sidebarMode={sidebarMode}
-            setSidebarMode={setSidebarMode}
+            setSidebarMode={changeSidebarMode}
             isSidebarOpen={isSidebarOpen}
             setSidebarOpen={setSidebarOpen}
           />
@@ -193,7 +191,7 @@ export default function App() {
             <div className="flex-1 relative overflow-hidden bg-[#1e1e1e] backdrop-blur-sm">
               {/* Chat panel — always mounted to preserve history */}
               <div className={`absolute inset-0 z-10 ${sidebarMode === 'chat' ? 'block anim-fade-up' : 'hidden'}`}>
-                <AIChatPanel onCloseChat={() => setSidebarMode('files')} />
+                <AIChatPanel active={sidebarMode === 'chat'} onCloseChat={() => changeSidebarMode('files')} />
               </div>
 
               {/* File content — hidden during chat */}
@@ -201,11 +199,12 @@ export default function App() {
                 {renderContent()}
 
                 <button
-                  onClick={() => setSidebarMode('chat')}
+                  onClick={() => changeSidebarMode('chat')}
+                  aria-label="Open portfolio chat"
                   className="absolute bottom-6 right-6 flex items-center gap-2 px-4 py-2.5 bg-purple-500/20 border border-purple-500/30 rounded-lg text-sm text-purple-300 hover:bg-purple-500/30 hover:text-purple-200 transition-all shadow-lg z-20 anim-fade-in group"
                 >
                   <Bot size={16} className="shrink-0" />
-                  <span className="hidden sm:inline">Ask me anything</span>
+                  <span className="hidden sm:inline">Portfolio chat</span>
                   <Sparkles size={12} className="text-purple-400/60 group-hover:text-purple-300/80 transition-colors" />
                 </button>
               </div>
