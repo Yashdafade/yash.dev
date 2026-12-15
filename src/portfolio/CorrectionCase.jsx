@@ -2,16 +2,8 @@ import { useEffect, useState } from 'react';
 import { ArrowUpRight, Play, RotateCcw } from 'lucide-react';
 import { GRID_SIGNAL } from '../data/featuredProjects';
 
-const original = 18420;
-const corrected = 19060;
-const difference = corrected - original;
-const formatMwh = new Intl.NumberFormat('en-US');
-const phases = [
-  { name: 'Ingest', stack: 'Airflow / Parquet', title: 'Preserve each source reading.', detail: 'The original and revised readings land in separate Parquet snapshots, so both can be inspected or replayed.' },
-  { name: 'Validate', stack: 'dbt checks', title: 'Select the latest valid reading.', detail: 'Check the region, UTC hour and reported demand, then rank observations by when they arrived.' },
-  { name: 'Model', stack: 'PostgreSQL', title: 'Update one warehouse row.', detail: 'Region and hour identify the same row across revisions. An upsert replaces the value without creating a duplicate.' },
-  { name: 'Serve', stack: 'FastAPI', title: 'Return the corrected value.', detail: 'The API returns the new demand for the same region and hour. Consumers read one current value.' },
-];
+import ScrollStations from './ScrollStations';
+import { demandCorrection, formatDemand, originalReading, phases, revisedReading } from './signalData';
 
 export default function CorrectionCase() {
   const [reviewing, setReviewing] = useState(0);
@@ -53,17 +45,24 @@ export default function CorrectionCase() {
   return (
     <section className="correction-section" id="gridsignal" aria-labelledby="correction-heading">
       <div className="site-shell correction-layout">
-        <div>
-          <p className="kicker">Architecture case study</p>
-          <h2 id="correction-heading">GridSignal</h2>
-          <p className="case-lede">A grid operator corrects yesterday’s electricity demand. How do you update the API and still explain what changed?</p>
-          <p className="case-description">{GRID_SIGNAL.description}</p>
-          <a className="text-link" href="https://www.eia.gov/electricity/gridmonitor/" target="_blank" rel="noreferrer">
-            EIA-930 data source <ArrowUpRight size={16} aria-hidden="true" />
-          </a>
-        </div>
-
-        <div className="replay-instrument">
+        <header className="case-heading">
+          <div>
+            <p className="kicker">GridSignal · Architecture case study</p>
+            <h2 id="correction-heading">One hour.<br />Two readings.</h2>
+          </div>
+          <div className="case-context">
+            <p className="case-lede">A grid operator corrects yesterday’s electricity demand. Follow the revision from the source to the API.</p>
+            <p className="case-description">{GRID_SIGNAL.description}</p>
+            <div className="case-links">
+              <a className="text-link" href="#grid-replay">Jump to replay</a>
+              <a className="text-link" href="https://www.eia.gov/electricity/gridmonitor/" target="_blank" rel="noreferrer">
+                EIA-930 data source <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </header>
+        <ScrollStations />
+        <div className="replay-instrument" id="grid-replay">
           <div className="instrument-head">
             <div>
               <h3>Replay a demand correction</h3>
@@ -89,17 +88,17 @@ export default function CorrectionCase() {
               <span>{phase.stack}</span>
             </div>
             <div className="reading-line">
-              <strong>{formatMwh.format(hasCorrection ? corrected : original)}</strong> <span>MWh</span>
-              {hasCorrection && <span className="reading-delta">+{formatMwh.format(difference)} MWh</span>}
+              <strong>{formatDemand.format(hasCorrection ? revisedReading : originalReading)}</strong> <span>MWh</span>
+              {hasCorrection && <span className="reading-delta">+{formatDemand.format(demandCorrection)} MWh</span>}
             </div>
             <div className="meter-track" aria-hidden="true">
-              <span style={{ '--reading-scale': (hasCorrection ? corrected : original) / 22000 }} />
+              <span style={{ '--reading-scale': (hasCorrection ? revisedReading : originalReading) / 22000 }} />
             </div>
             <h4>{phase.title}</h4>
             <p>{phase.detail}</p>
           </div>
           <div className="instrument-footer">
-            <button type="button" className="site-button primary-button" aria-disabled={running} onClick={startReplay}>
+            <button type="button" className="site-button primary-button" aria-disabled={running} onClick={startReplay} data-signal-cursor="Run replay" data-cursor-mode="open">
               <Play size={16} aria-hidden="true" /> {running ? 'Replaying…' : 'Replay correction'}
             </button>
             <p role="status">{finished ? 'Correction published. One warehouse row updated.' : running ? 'Replaying through the pipeline.' : ''}</p>

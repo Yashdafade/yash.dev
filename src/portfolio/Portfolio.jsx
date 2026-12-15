@@ -1,13 +1,15 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { ArrowDown, ArrowRight, ArrowUpRight, Github, Linkedin } from 'lucide-react';
 import { SELECTED_PROJECTS } from '../data/careerEntries';
 import { SUPABASE_BACKUP } from '../data/featuredProjects';
 import { ChatLauncher, EmailLink } from './RecruiterTools';
 import { CONTACT, CURRENT_ROLE, EDUCATION } from './recruiterData';
 import CorrectionCase from './CorrectionCase';
+import SignalFigure from './SignalFigure';
+import SignalPointer from './SignalPointer';
+import { demandCorrection, formatDemand, originalReading, revisedReading } from './signalData';
 import './portfolio.css';
-
-const series = [23, 25, 21, 27, 34, 37, 43, 42, 51, 62, 65, 71, 68, 78, 84, 86, 79, 75, 68, 61, 55, 46, 42, 37];
+import './motion.css';
 
 const work = [
   {
@@ -58,34 +60,33 @@ function Header() {
 
 function Hero() {
   return (
-    <section className="site-shell portfolio-hero" aria-labelledby="portfolio-name">
-      <div className="hero-copy">
-        <p className="kicker">{CURRENT_ROLE.role} at TCS · Pune, India</p>
-        <h1 id="portfolio-name">Yash Dafade</h1>
-        <p className="hero-focus">Data engineering &amp;<br />backend development</p>
-        <p className="hero-intro">I work on production Oracle and SQL Server databases at TCS. My projects cover data pipelines, PostgreSQL, and APIs.</p>
-        <div className="hero-actions">
-          <a className="site-button primary-button" href="?view=resume">View résumé <ArrowUpRight size={16} aria-hidden="true" /></a>
-          <a className="site-button secondary-button" href="#work">See my work <ArrowDown size={16} aria-hidden="true" /></a>
+    <section className="hero-zone" aria-labelledby="portfolio-name">
+      <div className="site-shell portfolio-hero">
+        <div className="hero-copy">
+          <p className="kicker">{CURRENT_ROLE.role} at TCS · Pune, India</p>
+          <h1 id="portfolio-name">Yash <span>Dafade</span></h1>
+          <p className="hero-focus">Data engineering &amp;<br />backend development</p>
+          <p className="hero-intro">I work on production Oracle and SQL Server databases at TCS. My projects cover data pipelines, PostgreSQL, and APIs.</p>
+          <div className="hero-actions">
+            <a className="site-button primary-button" href="?view=resume">View résumé <ArrowUpRight size={16} aria-hidden="true" /></a>
+            <a className="site-button secondary-button" href="#work">See my work <ArrowDown size={16} aria-hidden="true" /></a>
+          </div>
         </div>
+
+        <a className="hero-graphic" href="#gridsignal" data-signal-cursor="Explore GridSignal" data-cursor-mode="open" aria-label="Explore GridSignal, an electricity demand correction case study">
+          <div className="graphic-top">
+            <div><p>GridSignal</p><span>Simulated electricity demand correction</span></div>
+            <ArrowUpRight size={24} aria-hidden="true" />
+          </div>
+          <SignalFigure />
+          <div className="graphic-bottom">
+            <div><span>Original</span><strong>{formatDemand.format(originalReading)}</strong></div>
+            <ArrowRight size={18} aria-hidden="true" />
+            <div><span>Revised</span><strong>{formatDemand.format(revisedReading)}</strong></div>
+            <span className="graphic-delta">+{formatDemand.format(demandCorrection)} MWh</span>
+          </div>
+        </a>
       </div>
-      <a className="hero-graphic" href="#gridsignal" aria-label="Explore GridSignal, an electricity demand correction case study">
-        <div className="graphic-top">
-          <p>GridSignal</p><ArrowUpRight size={24} aria-hidden="true" />
-        </div>
-        <p className="graphic-caption">U.S. electricity demand · simulated data</p>
-        <div className="hero-chart" aria-hidden="true">
-          {series.map((height, index) => (
-            <span key={index} className={index === 17 ? 'chart-mark' : undefined} style={{ '--bar-height': height + '%', '--bar-index': index }} />
-          ))}
-        </div>
-        <div className="graphic-bottom">
-          <div><span>Original</span><strong>18,420</strong></div>
-          <ArrowRight size={19} aria-hidden="true" />
-          <div><span>Revised</span><strong>19,060</strong></div>
-          <span className="graphic-unit">MWh</span>
-        </div>
-      </a>
     </section>
   );
 }
@@ -100,19 +101,23 @@ function Work() {
       <div className="work-grid">
         {work.map(project => (
           <article key={project.title} className="work-entry">
-            <p className="kicker">{project.context}</p>
-            <h3>{project.title}</h3>
-            <p>{project.summary}</p>
-            <p className="project-tools">{project.tools.join(' · ')}</p>
-            <details>
-              <summary>Technical details</summary>
-              <p>{project.detail}</p>
-            </details>
-            {project.href && (
-              <a className="text-link" href={project.href} target="_blank" rel="noreferrer" aria-label={`View ${project.title} repository`}>
-                View repository <ArrowUpRight size={16} aria-hidden="true" />
-              </a>
-            )}
+            <div>
+              <p className="kicker">{project.context}</p>
+              <h3>{project.title}</h3>
+            </div>
+            <div>
+              <p>{project.summary}</p>
+              <p className="project-tools">{project.tools.join(' · ')}</p>
+              <details>
+                <summary>Technical details</summary>
+                <p>{project.detail}</p>
+              </details>
+              {project.href && (
+                <a className="text-link" href={project.href} target="_blank" rel="noreferrer" aria-label={`View ${project.title} repository`}>
+                  View repository <ArrowUpRight size={16} aria-hidden="true" />
+                </a>
+              )}
+            </div>
           </article>
         ))}
       </div>
@@ -169,18 +174,20 @@ function Contact() {
 }
 
 export default function Portfolio() {
+  const siteRef = useRef(null);
+
   useEffect(() => {
     document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
   }, []);
 
   return (
-    <div id="top" className="recruiter-site">
+    <div id="top" className="recruiter-site" ref={siteRef}>
       <a className="skip-content" href="#portfolio-content">Skip to content</a>
       <Header />
       <main id="portfolio-content" tabIndex={-1}>
         <Hero />
-        <Work />
         <CorrectionCase />
+        <Work />
         <Experience />
         <Contact />
       </main>
@@ -188,6 +195,7 @@ export default function Portfolio() {
         <a href="#top" className="site-mark">yash<span>.dev</span></a>
         <div><a href="?view=resume">Résumé</a><a href="?view=editor">Editor view</a><a href="#top">Back to top</a></div>
       </footer>
+      <SignalPointer siteRef={siteRef} />
     </div>
   );
 }
