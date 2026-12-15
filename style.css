@@ -1,8 +1,8 @@
 :root {
   color-scheme: light;
-  --paper: #fbf6f2;
-  --ink: #2f2327;
-  --berry: #883b53;
+  --paper: #f5f2eb;
+  --ink: #252622;
+  --accent: #85472d;
   font-family: system-ui, sans-serif;
   background: var(--paper);
   color: var(--ink);
@@ -15,7 +15,7 @@ body {
   grid-template-rows: auto 1fr;
   min-height: 100svh;
   margin: 0;
-  background: radial-gradient(ellipse at 50% 42%, #fffdfa 0%, var(--paper) 63%);
+  background: radial-gradient(ellipse at 50% 42%, #fffdf8 0%, var(--paper) 63%);
 }
 
 .masthead {
@@ -30,7 +30,7 @@ body {
   letter-spacing: -.035em;
 }
 
-.wordmark span { color: var(--berry); }
+.wordmark span { color: var(--accent); }
 
 .holding {
   min-width: 0;
@@ -42,47 +42,112 @@ body {
   text-align: center;
 }
 
-.heart-stage {
+.repair-stage {
   position: relative;
   isolation: isolate;
-  display: grid;
-  place-items: center;
-  width: clamp(200px, 33vmin, 314px);
+  container-type: inline-size;
+  width: clamp(196px, 34vmin, 308px);
   aspect-ratio: 1;
 }
 
-.heart-stage::before {
+.repair-plate {
   position: absolute;
-  content: '';
-  inset: 12%;
-  border: 1px solid #daacb57d;
-  border-radius: 50%;
+  inset: 24%;
+  border: 1px solid #b9b7ab;
+  border-radius: 12%;
+  background:
+    radial-gradient(circle at 12% 12%, #696a60 0 1.25%, #f6f4ec 1.6% 2.35%, transparent 2.6%),
+    radial-gradient(circle at 88% 12%, #696a60 0 1.25%, #f6f4ec 1.6% 2.35%, transparent 2.6%),
+    radial-gradient(circle at 12% 88%, #696a60 0 1.25%, #f6f4ec 1.6% 2.35%, transparent 2.6%),
+    radial-gradient(circle at 88% 88%, #696a60 0 1.25%, #f6f4ec 1.6% 2.35%, transparent 2.6%),
+    linear-gradient(135deg, #eae8de, #c9c9be);
+  box-shadow: 0 1.4cqw #b3b2a6, 0 2.5cqw 4cqw #292c2620, inset 0 1px #fff;
+  transform: rotate(-12deg);
 }
 
-.heart-stage::after {
+.ratchet {
   position: absolute;
-  inset: 4%;
-  content: '';
-  border: 1px solid #daacb531;
-  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: rotate(-35deg);
+  filter: drop-shadow(0 1.8cqw 1.2cqw #2525234d);
 }
 
-.heart {
-  position: relative;
-  z-index: 1;
+.ratchet-head {
+  position: absolute;
+  inset: -14cqw auto auto -14cqw;
+  display: grid;
+  place-items: center;
+  width: 28cqw;
+  aspect-ratio: 1;
+  border: 1px solid #424940;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #d5d9cf 4%, #8e978a 36%, #626a60 64%, #374037);
+  box-shadow: inset 0 .65cqw #ebeee5, inset 0 -.8cqw #313a31;
+}
+
+.ratchet-head::before {
   width: 76%;
-  filter: drop-shadow(0 11px 10px #610e2829);
-  transform-origin: 50% 55%;
+  aspect-ratio: 1;
+  content: '';
+  border-radius: 50%;
+  border: 1px solid #414a41;
+  background: linear-gradient(145deg, #39433a, #a7aea0);
+  box-shadow: 0 .45cqw #c0c8ba, inset 0 .7cqw 1.2cqw #283029;
 }
 
-.heart img { display: block; width: 100%; height: auto; }
-
-.ripple {
+.ratchet-shaft {
   position: absolute;
-  inset: 12%;
-  border: 1px solid #b85e79;
-  border-radius: 50%;
-  opacity: 0;
+  inset: -3.25cqw auto auto 11cqw;
+  width: 31cqw;
+  height: 6.5cqw;
+  border: 1px solid #4d584e;
+  border-radius: 3cqw;
+  background: linear-gradient(#d2d8cb, #909b8d 43%, #677367 67%, #434d43);
+}
+
+.ratchet-grip {
+  position: absolute;
+  inset: -4.5cqw auto auto 21cqw;
+  width: 24cqw;
+  height: 9cqw;
+  border: 1px solid #713822;
+  border-radius: 3.5cqw;
+  background:
+    repeating-linear-gradient(90deg, #873a2360 0 1%, transparent 1% 12%) center / 62% 100% no-repeat,
+    linear-gradient(#d79b74, #b66643 45%, #874126 90%);
+  box-shadow: inset 0 .65cqw #dda787, inset 0 -.65cqw #6f3421;
+}
+
+.fastener {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 16cqw;
+  aspect-ratio: 1;
+  background: linear-gradient(140deg, #f7f9ed, #777f73);
+  clip-path: polygon(25% 7%, 75% 7%, 100% 50%, 75% 93%, 25% 93%, 0 50%);
+  transform: translate(-50%, -50%) rotate(30deg);
+}
+
+.fastener::before {
+  width: 82%;
+  aspect-ratio: 1;
+  content: '';
+  background: linear-gradient(150deg, #c6cdbf, #9ba698 63%, #808b7d);
+  clip-path: inherit;
+}
+
+.fastener::after {
+  position: absolute;
+  inset: 33% 25% auto auto;
+  width: 2px;
+  height: 18%;
+  content: '';
+  background: #48554a;
+  transform: rotate(27deg);
 }
 
 h1 {
@@ -94,37 +159,32 @@ h1 {
 
 h1 em {
   display: block;
-  color: var(--berry);
+  color: var(--accent);
   font-weight: 400;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .heart { animation: heartbeat 4.5s cubic-bezier(.3,.01,.32,1) both; }
-  .ripple-first { animation: echo 1.1s ease-out .64s both; }
-  .ripple-second { animation: echo 1.35s ease-out 2.46s both; }
+  .ratchet { animation: ratchet-strokes 3s cubic-bezier(.35,.05,.25,1) both; }
+  .fastener { animation: fastener-turns 3s cubic-bezier(.35,.05,.25,1) both; }
 
-  @keyframes heartbeat {
-    0% { opacity: .6; transform: translateY(9px) rotate(-6deg) scale(.85); }
-    13% { opacity: 1; transform: translateY(-3px) rotate(-3deg) scale(1.1); }
-    22% { transform: rotate(1deg) scale(.99); }
-    30% { transform: translateY(-2px) rotate(2deg) scale(1.055); }
-    41%, 50% { transform: none; }
-    57% { transform: translateY(-2px) rotate(-2deg) scale(1.09); }
-    64% { transform: scale(.985); }
-    71% { transform: translateY(-1px) rotate(1deg) scale(1.035); }
-    86%, 100% { transform: none; }
+  @keyframes ratchet-strokes {
+    0%, 12% { transform: rotate(-78deg); }
+    35%, 42% { transform: rotate(-37deg); }
+    61%, 67% { transform: rotate(-80deg); }
+    89% { transform: rotate(-34deg); }
+    100% { transform: rotate(-35deg); }
   }
 
-  @keyframes echo {
-    0% { opacity: 0; transform: scale(.83); }
-    24% { opacity: .55; }
-    100% { opacity: 0; transform: scale(1.22); }
+  @keyframes fastener-turns {
+    0%, 12% { transform: translate(-50%, -50%) rotate(-57deg); }
+    35%, 67% { transform: translate(-50%, -50%) rotate(-16deg); }
+    89%, 100% { transform: translate(-50%, -50%) rotate(30deg); }
   }
 }
 
 @media (max-height: 520px) and (orientation: landscape) {
   .masthead { min-height: 44px; }
   .holding { padding-block: 8px 24px; }
-  .heart-stage { width: 145px; }
+  .repair-stage { width: 145px; }
   h1 { font-size: clamp(44px, 11vh, 64px); }
 }

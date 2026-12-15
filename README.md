@@ -1,6 +1,6 @@
 # yash.dev
 
-A holding page for Yash Dafade’s website. It uses static HTML and a CSS heart animation with reduced-motion support.
+A holding page for Yash Dafade’s website. It uses static HTML and a CSS repair animation with reduced-motion support.
 
 ```sh
 npm ci
