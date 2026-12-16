@@ -35,6 +35,7 @@
         <header>
           <a class="brand" href="#top" aria-label="yash.dev home"><img src="/terminal.svg" width="38" height="38" alt="" /><span>yash.dev</span></a>
           <nav aria-label="Portfolio">
+            <a class="about-link" href="#about">About</a>
             <a href="#work">Work</a>
             <a href="#experience">Experience</a>
             <a href="#contact">Contact</a>
@@ -50,56 +51,110 @@
         <button class="pause" aria-label="Pause animation" title="Pause animation" hidden></button>
       </section>
 
+      <section id="about" class="about" aria-labelledby="about-title">
+        <div class="room" aria-hidden="true">
+          <img loading="lazy" src="/monsoon.webp" alt="" width="1672" height="941" />
+          <canvas id="rain"></canvas>
+        </div>
+        <div class="chapter">
+          <div class="bio">
+            <h2 id="about-title">Hi, I’m Yash.</h2>
+            <p>I learned to build backends while studying instrumentation engineering in Amravati. Now I look after Oracle and SQL Server databases in Pune.</p>
+            <p>You can copy every row and still lose the connection between a customer and their orders. That’s the problem I took on in my Supabase project.</p>
+            <a href="#restore">See how I handle a restore <svg aria-hidden="true"><use href="#down"/></svg></a>
+          </div>
+        </div>
+      </section>
+
       <section id="work" class="chapter projects" aria-labelledby="projects-heading">
         <h2 id="projects-heading">Selected work</h2>
-        <div class="desk" aria-hidden="true">
+        <div class="desk">
           <img loading="lazy" src="/desk.webp" width="1254" height="1254" alt="" />
-          <canvas id="monitor" width="108" height="72"></canvas>
-          <span class="sleep">z</span>
+          <canvas aria-hidden="true" id="monitor" width="108" height="72"></canvas>
+          <span class="sleep" aria-hidden="true">z</span>
+          <button class="cat" type="button" aria-label="Pet the sleeping cat" hidden></button>
+          <span class="purr" role="status"></span>
         </div>
         <div class="files">
           <details id="supabase-backup-manager">
-            <summary><h3>Supabase Backup Manager</h3><span>Backing up and restoring a Supabase project</span></summary>
+            <summary><h3>Supabase Backup Manager</h3><span>I built a Node.js tool that backs up Supabase tables, Auth users, and Storage files to an encrypted archive.</span></summary>
             <div class="notes">
-              <p>Restoring users can give them new Auth IDs. What happens to the records that still point to their old IDs?</p>
-              <p>I built a Node.js command-line tool to back up tables, Auth users, and Storage files. During restore it maps old user IDs to new ones and updates supported references.</p>
+              <p>GitHub Actions schedules the backup. A private repository holds the snapshots, so I can choose which version to restore.</p>
+              <p>The tricky part is identity. The restore script can match an existing user by email or create a new one. It keeps the old and new IDs in memory while it rewrites supported references.</p>
+              <a href="#restore">Try a sample restore <svg aria-hidden="true"><use href="#down"/></svg></a>
               <p class="kind">Open-source learning project</p>
               <a href="https://github.com/Yashdafade/Supabase-Backup-Manager">View on GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
             </div>
           </details>
           <details id="schoolix">
-            <summary><h3>Schoolix</h3><span>APIs for school operations</span></summary>
+            <summary><h3>Schoolix</h3><span>My part of the school platform covered billing, library loans, and inventory with Express and PostgreSQL.</span></summary>
             <div class="notes">
-              <p>School staff needed to issue invoices, track library loans, and manage inventory. I worked on the team building these workflows with Node.js, Express, and PostgreSQL.</p>
-              <p>I also prototyped a way for staff to ask questions in plain language. The SQL queries accounted for the user’s role when retrieving records.</p>
+              <p>I worked on the Node.js backend with the Schoolix team. I also built two prototypes, one for attendance using face embeddings and another for asking questions in plain language.</p>
+              <p>For the query prototype, I had to account for who was asking. A request like “show unpaid invoices” needs the staff member’s role to determine which rows the SQL query can return.</p>
               <p class="kind">Team project, 2024</p>
             </div>
           </details>
           <details id="medibill">
-            <summary><h3>MediBill</h3><span>Keeping clinic billing records private</span></summary>
+            <summary><h3>MediBill</h3><span>My TypeScript API uses PostgreSQL policies to keep each clinic’s invoices private.</span></summary>
             <div class="notes">
-              <p>Two clinics can share a database. They shouldn’t see each other’s invoices.</p>
-              <p>I designed the PostgreSQL schema and used row-level security to restrict access to each clinic’s records. I encrypted sensitive fields and wrote the TypeScript API using Supabase Edge Functions.</p>
+              <p>What if someone changes an invoice ID in a request? I used PostgreSQL row-level security to enforce the access rules in the database, even when two clinics use the same API.</p>
+              <p>I wrote the API with Supabase Edge Functions and encrypted sensitive fields separately. The policies control which rows a caller can read. Encryption protects values within a row.</p>
               <p class="kind">Personal project</p>
             </div>
           </details>
           <details id="gridsignal">
-            <summary><h3>GridSignal</h3><span>Handling late corrections in a data pipeline</span></summary>
+            <summary><h3>GridSignal</h3><span>An architecture study on correcting hourly readings while keeping the original data for audits.</span></summary>
             <div class="notes" id="grid-details">
-              <p>In this architecture study, a supplier revises an hourly demand reading after publication. How do you preserve the original without counting the hour twice?</p>
+              <p>In this simulated example, an electricity supplier revises one hour’s demand from 18,420 to 19,060 MWh. A simple append would count that hour twice.</p>
               <p>My design keeps both snapshots in Parquet. A dbt model picks the latest valid reading for each authority and UTC hour. PostgreSQL updates the matching row, which FastAPI serves to readers.</p>
+              <p>Replaying the correction should still leave a single serving row at 19,060 MWh, with both inputs available for an audit.</p>
               <p class="kind">Architecture case study with simulated data</p>
             </div>
           </details>
           <details id="telcobot">
-            <summary><h3>TelcoBot-QLoRA</h3><span>Fine-tuning a model for telecom support</span></summary>
+            <summary><h3>TelcoBot-QLoRA</h3><span>I fine-tuned Qwen2.5 for telecom support on an AMD Instinct MI300X.</span></summary>
             <div class="notes">
-              <p>I fine-tuned Qwen2.5 on telecom support conversations using an AMD Instinct MI300X. QLoRA let me train small adapters while keeping the quantized base weights frozen.</p>
+              <p>I used QLoRA to train adapters for Qwen2.5-1.5B-Instruct while keeping the base weights frozen. The training examples included issues like VPN timeouts and roaming.</p>
+              <p>On 100 held-out conversations, the project reports a ROUGE-L score of <strong>0.248</strong> after tuning, up from <strong>0.156</strong>. This measures wording overlap with reference replies. It doesn’t tell us whether the customer’s issue was resolved.</p>
               <p class="kind">TCS × AMD AI hackathon</p>
               <a href="https://github.com/Yashdafade/TelcoBot-QLoRA">View on GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
             </div>
           </details>
         </div>
+      </section>
+
+      <section id="restore" class="restore" aria-labelledby="restore-title">
+        <div class="chapter">
+          <a class="source" href="https://github.com/Yashdafade/Supabase-Backup-Manager/blob/main/scripts/restore.js">Supabase Backup Manager <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <h2 id="restore-title">Inside a restore</h2>
+          <p>Choose a stop to follow a fictional order. IDs are shortened.</p>
+        </div>
+        <div class="rail">
+          <canvas id="crossing" aria-hidden="true"></canvas>
+          <div class="stations" role="group" aria-label="Choose a restore step" hidden>
+            <button type="button" aria-pressed="true">Backup</button>
+            <button type="button" aria-pressed="false">Match user</button>
+            <button type="button" aria-pressed="false">Restore</button>
+          </div>
+        </div>
+        <div class="stops chapter" aria-live="polite" aria-atomic="true">
+          <article>
+            <h3>Save the original link</h3>
+            <p>Order 42 belongs to Mira. The encrypted archive contains her Auth profile and the order row that points to her ID.</p>
+            <dl><dt>Mira’s Auth ID</dt><dd>A17</dd><dt>Order 42 · user_id</dt><dd>A17</dd></dl>
+          </article>
+          <article>
+            <h3>Find Mira in the new database</h3>
+            <p>Mira already has an account here. The restore script matches her email and records the change in an ID map. The order still contains the old reference.</p>
+            <dl><dt>Mira’s ID map</dt><dd>A17 → B84</dd><dt>Order 42 · user_id</dt><dd>A17</dd></dl>
+          </article>
+          <article>
+            <h3>Reconnect the order</h3>
+            <p>The script replaces A17 with B84 in the order’s user_id field before writing the row. Mira keeps her order. A custom field outside the mapping list would need its own rule.</p>
+            <dl><dt>Mira’s Auth ID</dt><dd>B84</dd><dt>Order 42 · user_id</dt><dd>B84</dd></dl>
+          </article>
+        </div>
+        <button type="button" class="next" hidden>Match user <span aria-hidden="true">→</span></button>
       </section>
 
       <section id="experience" class="chapter career" aria-labelledby="career-title">
@@ -132,12 +187,14 @@
         <p>I’m open to data engineering and backend roles.</p>
         <a class="email" href="mailto:yashdafade93@gmail.com">yashdafade93@gmail.com</a>
         <div class="links">
+          <button class="copy" type="button" aria-live="polite" hidden>Copy email</button>
           <a href="https://github.com/Yashdafade">GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
           <a href="https://www.linkedin.com/in/yash-dafade-992ab2209/">LinkedIn <svg aria-hidden="true"><use href="#arrow"/></svg></a>
           <a href="#top">Back to top <svg class="up" aria-hidden="true"><use href="#down"/></svg></a>
         </div>
       </div>
     </footer>
+    <div class="companion" aria-hidden="true"></div>
     <script type="module" src="/main.js"></script>
   </body>
 </html>

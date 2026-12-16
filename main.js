@@ -1,3 +1,5 @@
+import { rain, crossing } from './journey.js';
+import { setupExtras } from './interactions.js';
 import { sunset, skyline } from './scenery.js';
 import { monitor } from './monitor.js';
 
@@ -13,7 +15,12 @@ const valley = document.querySelector('#valley');
 const night = document.querySelector('#night');
 const screen = document.querySelector('#monitor');
 const crt = monitor(screen);
+const storm = document.querySelector('#rain');
+const rail = document.querySelector('#crossing');
+setupExtras(reduced);
 const scenes = new Map([
+  [storm, rain(storm)],
+  [rail, crossing(rail, reduced)],
   [valley, sunset(valley, opening, portrait)],
   [screen, crt.draw],
   [night, skyline(night)],
@@ -42,6 +49,18 @@ function schedule() {
     frame = requestAnimationFrame(animate);
   }
 }
+// Reveal the room lighting and power up the CRT once, when they enter view.
+const arrivals = new IntersectionObserver(entries => {
+  for (const { target, isIntersecting } of entries) {
+    if (!isIntersecting) continue;
+    arrivals.unobserve(target);
+    if (paused || reduced.matches) continue;
+    if (target === rail) scenes.get(rail).arrive(time);
+    else target.classList.add('awake');
+  }
+}, { threshold: .24 });
+for (const target of [storm.parentElement, screen, rail]) arrivals.observe(target);
+
 const observer = new IntersectionObserver(entries => {
   for (const entry of entries) {
     if (entry.isIntersecting) visible.add(entry.target);
@@ -52,7 +71,7 @@ const observer = new IntersectionObserver(entries => {
 
 const resize = new ResizeObserver(entries => {
   for (const { target, contentRect } of entries) {
-    const scale = Math.max(1.65, contentRect.width / 900);
+    const scale = Math.max(target === rail ? 2 : 1.65, contentRect.width / 900);
     target.width = Math.round(contentRect.width / scale);
     target.height = Math.round(contentRect.height / scale);
     scenes.get(target)(time);
@@ -73,10 +92,12 @@ function shade() {
 
 function motionPreference() {
   pause.hidden = reduced.matches;
+  document.querySelector('.companion').classList.remove('flying');
   document.body.classList.toggle('paused', paused || reduced.matches);
   pause.title = paused ? 'Play animation' : 'Pause animation';
   pause.setAttribute('aria-label', pause.title);
   shade();
+  scenes.get(rail)(time);
   schedule();
 }
 pause.addEventListener('click', () => {

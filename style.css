@@ -1,4 +1,5 @@
 @import './fonts.css';
+@import './chapters.css';
 
 :root {
   --ink: #1b1637;
@@ -291,10 +292,6 @@ footer {
   * { transition: none !important; }
 }
 .paused .sleep { animation-play-state: paused; }
-@media (pointer:fine) {
-  .opening { cursor: url('/arrow.svg') 1 1, auto; }
-  .opening a { cursor: pointer; }
-}
 @media (prefers-reduced-motion:no-preference) {
   .intro h1 { animation: settle .56s steps(10) both; }
   @keyframes settle {
