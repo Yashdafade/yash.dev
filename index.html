@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#fa939e" />
     <meta name="description" content="Yash Dafade, Production DBA at TCS in Pune. Explore my work on data pipelines, database recovery, and backend APIs." />
     <meta property="og:title" content="Yash Dafade · Data Engineering &amp; Backend Development" />
-    <meta property="og:description" content="Explore Yash Dafade’s data engineering and backend projects, including a walkthrough of how Supabase Backup Manager restores data." />
+    <meta property="og:description" content="Explore Yash Dafade’s projects in data engineering, backend development, database recovery, and machine learning." />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="https://yashdafade.vercel.app/sunset.webp" />
     <link rel="canonical" href="https://yashdafade.vercel.app/" />
@@ -22,7 +22,7 @@
       <symbol id="down" viewBox="0 0 16 16"><path d="M7 0h2v12h2v-2h2V8h2v3h-2v2h-2v2H9v1H7v-1H5v-2H3v-2H1V8h2v2h2v2h2z"/></symbol>
       <symbol id="pin" viewBox="0 0 16 18"><path fill-rule="evenodd" d="M5 0h6v2h2v2h2v6h-2v2h-2v3H9v2H7v-2H5v-3H3v-2H1V4h2V2h2zm1 5v4h4V5z"/></symbol>
     </svg>
-    <a class="skip" href="#work">Skip to work</a>
+    <a class="skip" href="#work">Skip to projects</a>
     <main>
       <section class="opening" aria-labelledby="name">
         <div class="world" aria-hidden="true">
@@ -36,7 +36,8 @@
           <a class="brand" href="#top" aria-label="yash.dev home"><img src="/terminal.svg" width="38" height="38" alt="" /><span>yash.dev</span></a>
           <nav aria-label="Portfolio">
             <a class="about-link" href="#about">About</a>
-            <a href="#work">Work</a>
+            <a href="#work">Projects</a>
+            <a href="#skills">Skills</a>
             <a href="#experience">Experience</a>
             <a href="#contact">Contact</a>
           </nav>
@@ -46,7 +47,7 @@
           <h1 id="name">Yash Dafade</h1>
           <p class="focus">Data Engineering <span>&amp; Backend Development</span></p>
           <p class="location">Production DBA at TCS <svg aria-hidden="true"><use href="#pin"/></svg> Pune, India</p>
-          <a class="play" href="#work">Explore work <svg aria-hidden="true"><use href="#down"/></svg></a>
+          <a class="play" href="#work">Explore projects <svg aria-hidden="true"><use href="#down"/></svg></a>
         </div>
         <button class="pause" aria-label="Pause animation" title="Pause animation" hidden></button>
       </section>
@@ -60,14 +61,97 @@
           <div class="bio">
             <h2 id="about-title">Hi, I’m Yash.</h2>
             <p>I build backend APIs and design data pipelines. At TCS, I manage production databases and help teams deploy changes safely.</p>
-            <p>If a customer gets a new account ID during a restore, what happens to their orders? That question shaped how I built Supabase Backup Manager.</p>
-            <a href="#restore">See how I handle a restore <svg aria-hidden="true"><use href="#down"/></svg></a>
+            <p>I’m interested in what happens after data enters a system. Who can read it? What happens when the source changes? Can we recover it if something goes wrong?</p>
+            <a href="#work">Explore my projects <svg aria-hidden="true"><use href="#down"/></svg></a>
           </div>
         </div>
       </section>
 
       <section id="work" class="chapter projects" aria-labelledby="projects-heading">
-        <h2 id="projects-heading">Selected work</h2>
+        <h2 id="projects-heading">Projects</h2>
+        <article id="schoolix" aria-labelledby="school-title">
+          <canvas width="216" height="144" aria-hidden="true"></canvas>
+          <div>
+            <p class="kind">Team project · 2024</p>
+            <h3 id="school-title">Schoolix</h3>
+            <p>School staff use the same platform to issue invoices, track library loans, and manage inventory. I built the backend APIs and database workflows for those tasks with Node.js, Express, and PostgreSQL.</p>
+            <details>
+              <summary>How I handled staff permissions</summary>
+              <p>I prototyped a way for staff to ask questions in plain language. For a request like “show unpaid invoices,” the SQL query accounts for the staff member’s role when deciding which records to return.</p>
+              <p>I also built an attendance prototype. A separate Python service handles face comparisons, and the Node.js backend calls it over HTTP.</p>
+            </details>
+            <a href="https://github.com/Yashdafade/Face-Recognition-Microservice">Attendance service on GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </article>
+        <article id="medibill" aria-labelledby="clinic-title">
+          <canvas width="216" height="144" aria-hidden="true"></canvas>
+          <div>
+            <p class="kind">Personal project</p>
+            <h3 id="clinic-title">MediBill</h3>
+            <p>Two clinics can share a billing system while keeping their invoices private. I designed the PostgreSQL schema and built a TypeScript API with Supabase Edge Functions.</p>
+            <details>
+              <summary>What if someone changes an invoice ID?</summary>
+              <p>I used PostgreSQL row-level security to restrict which invoices a clinic can read. The database applies those rules even if a request names an invoice from another clinic.</p>
+              <p>I also encrypted sensitive fields within the billing records.</p>
+            </details>
+          </div>
+        </article>
+        <article id="gridsignal" aria-labelledby="grid-title">
+          <canvas width="216" height="144" aria-hidden="true"></canvas>
+          <div>
+            <p class="kind">Architecture case study · Simulated data</p>
+            <h3 id="grid-title">GridSignal</h3>
+            <p>Electricity demand figures can change after publication. I designed a data pipeline that preserves each revision for audits and serves one valid reading per hour.</p>
+            <details id="grid-details">
+              <summary>How a correction avoids double counting</summary>
+              <p>Suppose a supplier revises one hour’s demand from 18,420 to 19,060 MWh. The design keeps both snapshots in Parquet. A dbt model selects the latest valid reading for each authority and UTC hour.</p>
+              <p>Those two fields identify the PostgreSQL row to update. Even if the correction arrives twice, FastAPI should still return a single reading of 19,060 MWh.</p>
+            </details>
+          </div>
+        </article>
+        <article id="supabase-backup-manager" aria-labelledby="backup-title">
+          <canvas width="216" height="144" aria-hidden="true"></canvas>
+          <div>
+            <p class="kind">Open-source learning project</p>
+            <h3 id="backup-title">Supabase Backup Manager</h3>
+            <p>I built a Node.js tool that packages database tables, Auth users, and Storage files into an encrypted archive. GitHub Actions schedules the backups and saves them in a private repository.</p>
+            <details>
+              <summary>Why the tool remaps user IDs</summary>
+              <p>A user can have a different ID in the destination project. The restore script maps old IDs to new ones and updates supported fields such as user_id and owner_id before writing the rows.</p>
+            </details>
+            <a href="https://github.com/Yashdafade/Supabase-Backup-Manager">View on GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </article>
+        <article id="telcobot" aria-labelledby="bot-title">
+          <canvas width="216" height="144" aria-hidden="true"></canvas>
+          <div>
+            <p class="kind">TCS × AMD AI hackathon</p>
+            <h3 id="bot-title">TelcoBot-QLoRA</h3>
+            <p>I fine-tuned Qwen2.5-1.5B-Instruct for telecom support conversations about issues like roaming and VPN timeouts. On an AMD Instinct MI300X, I used QLoRA to train small adapters while keeping the base model weights frozen.</p>
+            <details>
+              <summary>What changed after fine-tuning?</summary>
+              <p>On 100 held-out conversations, the project reports a ROUGE-L score of 0.248 after tuning, up from 0.156. That measures wording overlap with reference replies. Whether a reply solved the customer’s problem needs a separate evaluation.</p>
+            </details>
+            <a href="https://github.com/Yashdafade/TelcoBot-QLoRA">View on GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </article>
+        <article id="weather" aria-labelledby="weather-title">
+          <canvas width="216" height="144" aria-hidden="true"></canvas>
+          <div>
+            <p class="kind">My first React project</p>
+            <h3 id="weather-title">React Weather</h3>
+            <p>Search for a city to see its temperature, humidity, wind speed, and current conditions. I built this app to learn how React components turn an API response into a screen.</p>
+            <details>
+              <summary>How a city search updates the screen</summary>
+              <p>I used React hooks to track the city search and data from OpenWeatherMap. The icon changes with the reported conditions. I wrote the CSS by hand to learn how to lay out the components.</p>
+            </details>
+            <a href="https://github.com/Yashdafade/react-weather-app">View on GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </article>
+      </section>
+
+      <section id="skills" class="chapter skills" aria-labelledby="skills-title">
+        <h2 id="skills-title">Skills</h2>
         <div class="desk">
           <img loading="lazy" src="/desk.webp" width="1254" height="1254" alt="" />
           <canvas aria-hidden="true" id="monitor" width="108" height="72"></canvas>
@@ -75,86 +159,28 @@
           <button class="cat" type="button" aria-label="Pet the sleeping cat" hidden></button>
           <span class="purr" role="status"></span>
         </div>
-        <div class="files">
-          <details id="supabase-backup-manager">
-            <summary><h3>Supabase Backup Manager</h3><span>I built a Node.js tool that backs up Supabase tables, Auth users, and Storage files to an encrypted archive.</span></summary>
-            <div class="notes">
-              <p>GitHub Actions schedules the backup. A private repository holds the snapshots, so I can choose which version to restore.</p>
-              <p>The tricky part is identity. The restore script can match an existing user by email or create a new one. It keeps the old and new IDs in memory while it rewrites supported references.</p>
-              <a href="#restore">Try a sample restore <svg aria-hidden="true"><use href="#down"/></svg></a>
-              <p class="kind">Open-source learning project</p>
-              <a href="https://github.com/Yashdafade/Supabase-Backup-Manager">View on GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-            </div>
-          </details>
-          <details id="schoolix">
-            <summary><h3>Schoolix</h3><span>My part of the school platform covered billing, library loans, and inventory with Express and PostgreSQL.</span></summary>
-            <div class="notes">
-              <p>I worked on the Node.js backend with the Schoolix team. I also built two prototypes, one for attendance using face embeddings and another for asking questions in plain language.</p>
-              <p>For the query prototype, I had to account for who was asking. A request like “show unpaid invoices” needs the staff member’s role to determine which rows the SQL query can return.</p>
-              <p class="kind">Team project, 2024</p>
-            </div>
-          </details>
-          <details id="medibill">
-            <summary><h3>MediBill</h3><span>My TypeScript API uses PostgreSQL policies to keep each clinic’s invoices private.</span></summary>
-            <div class="notes">
-              <p>What if someone changes an invoice ID in a request? I used PostgreSQL row-level security to enforce the access rules in the database, even when two clinics use the same API.</p>
-              <p>I wrote the API with Supabase Edge Functions and encrypted sensitive fields separately. The policies control which rows a caller can read. Encryption protects values within a row.</p>
-              <p class="kind">Personal project</p>
-            </div>
-          </details>
-          <details id="gridsignal">
-            <summary><h3>GridSignal</h3><span>An architecture study on correcting hourly readings while keeping the original data for audits.</span></summary>
-            <div class="notes" id="grid-details">
-              <p>In this simulated example, an electricity supplier revises one hour’s demand from 18,420 to 19,060 MWh. A simple append would count that hour twice.</p>
-              <p>My design keeps both snapshots in Parquet. A dbt model picks the latest valid reading for each authority and UTC hour. PostgreSQL updates the matching row, which FastAPI serves to readers.</p>
-              <p>Replaying the correction should still leave a single serving row at 19,060 MWh, with both inputs available for an audit.</p>
-              <p class="kind">Architecture case study with simulated data</p>
-            </div>
-          </details>
-          <details id="telcobot">
-            <summary><h3>TelcoBot-QLoRA</h3><span>I fine-tuned Qwen2.5 for telecom support on an AMD Instinct MI300X.</span></summary>
-            <div class="notes">
-              <p>I used QLoRA to train adapters for Qwen2.5-1.5B-Instruct while keeping the base weights frozen. The training examples included issues like VPN timeouts and roaming.</p>
-              <p>On 100 held-out conversations, the project reports a ROUGE-L score of <strong>0.248</strong> after tuning, up from <strong>0.156</strong>. This measures wording overlap with reference replies. It doesn’t tell us whether the customer’s issue was resolved.</p>
-              <p class="kind">TCS × AMD AI hackathon</p>
-              <a href="https://github.com/Yashdafade/TelcoBot-QLoRA">View on GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-            </div>
-          </details>
+        <div class="inventory">
+          <a href="#gridsignal" data-tool="pipeline">
+            <h3>Data engineering</h3>
+            <p>SQL, Python, Airflow, dbt, Parquet</p>
+            <span>Pipeline design in GridSignal <svg aria-hidden="true"><use href="#down"/></svg></span>
+          </a>
+          <a href="#schoolix" data-tool="api">
+            <h3>Backend development</h3>
+            <p>Node.js, Express, TypeScript, FastAPI, Supabase</p>
+            <span>Schoolix APIs <svg aria-hidden="true"><use href="#down"/></svg></span>
+          </a>
+          <a href="#medibill" data-tool="database">
+            <h3>Databases</h3>
+            <p>PostgreSQL, Oracle, SQL Server, backup and recovery</p>
+            <span>Access control in MediBill <svg aria-hidden="true"><use href="#down"/></svg></span>
+          </a>
+          <a href="#experience" data-tool="report">
+            <h3>Reporting &amp; automation</h3>
+            <p>Power BI, DAX, GitHub Actions, ServiceNow, Ivanti</p>
+            <span>Monitoring and automation at TCS <svg aria-hidden="true"><use href="#down"/></svg></span>
+          </a>
         </div>
-      </section>
-
-      <section id="restore" class="restore" aria-labelledby="restore-title">
-        <div class="chapter">
-          <a class="source" href="https://github.com/Yashdafade/Supabase-Backup-Manager/blob/main/scripts/restore.js">Supabase Backup Manager <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-          <h2 id="restore-title">Inside a restore</h2>
-          <p>Choose a stop to follow a fictional order. IDs are shortened.</p>
-        </div>
-        <div class="rail">
-          <canvas id="crossing" aria-hidden="true"></canvas>
-          <div class="stations" role="group" aria-label="Choose a restore step" hidden>
-            <button type="button" aria-pressed="true">Backup</button>
-            <button type="button" aria-pressed="false">Match user</button>
-            <button type="button" aria-pressed="false">Restore</button>
-          </div>
-        </div>
-        <div class="stops chapter" aria-live="polite" aria-atomic="true">
-          <article>
-            <h3>Save the original link</h3>
-            <p>Order 42 belongs to Mira. The encrypted archive contains her Auth profile and the order row that points to her ID.</p>
-            <dl><dt>Mira’s Auth ID</dt><dd>A17</dd><dt>Order 42 · user_id</dt><dd>A17</dd></dl>
-          </article>
-          <article>
-            <h3>Find Mira in the new database</h3>
-            <p>Mira already has an account here. The restore script matches her email and records the change in an ID map. The order still contains the old reference.</p>
-            <dl><dt>Mira’s ID map</dt><dd>A17 → B84</dd><dt>Order 42 · user_id</dt><dd>A17</dd></dl>
-          </article>
-          <article>
-            <h3>Reconnect the order</h3>
-            <p>The script replaces A17 with B84 in the order’s user_id field before writing the row. Mira keeps her order. A custom field outside the mapping list would need its own rule.</p>
-            <dl><dt>Mira’s Auth ID</dt><dd>B84</dd><dt>Order 42 · user_id</dt><dd>B84</dd></dl>
-          </article>
-        </div>
-        <button type="button" class="next" hidden>Match user <span aria-hidden="true">→</span></button>
       </section>
 
       <section id="experience" class="chapter career" aria-labelledby="career-title">

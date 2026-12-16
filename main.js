@@ -1,6 +1,7 @@
-import { rain, crossing } from './journey.js';
+import { rain } from './journey.js';
 import { setupExtras } from './interactions.js';
 import { sunset, skyline } from './scenery.js';
+import { illustration } from './illustrations.js';
 import { monitor } from './monitor.js';
 
 if (new URLSearchParams(location.search).get('view') === 'resume') {
@@ -16,11 +17,11 @@ const night = document.querySelector('#night');
 const screen = document.querySelector('#monitor');
 const crt = monitor(screen);
 const storm = document.querySelector('#rain');
-const rail = document.querySelector('#crossing');
+const artwork = [...document.querySelectorAll('.projects canvas')];
 setupExtras(reduced);
 const scenes = new Map([
   [storm, rain(storm)],
-  [rail, crossing(rail, reduced)],
+  ...artwork.map(canvas => [canvas, illustration(canvas)]),
   [valley, sunset(valley, opening, portrait)],
   [screen, crt.draw],
   [night, skyline(night)],
@@ -49,17 +50,16 @@ function schedule() {
     frame = requestAnimationFrame(animate);
   }
 }
-// Reveal the room lighting and power up the CRT once, when they enter view.
+// Reveal each illustration once as it enters the viewport.
 const arrivals = new IntersectionObserver(entries => {
   for (const { target, isIntersecting } of entries) {
     if (!isIntersecting) continue;
     arrivals.unobserve(target);
     if (paused || reduced.matches) continue;
-    if (target === rail) scenes.get(rail).arrive(time);
-    else target.classList.add('awake');
+    target.classList.add('awake');
   }
 }, { threshold: .24 });
-for (const target of [storm.parentElement, screen, rail]) arrivals.observe(target);
+for (const target of [storm.parentElement, screen, ...artwork]) arrivals.observe(target);
 
 const observer = new IntersectionObserver(entries => {
   for (const entry of entries) {
@@ -71,7 +71,7 @@ const observer = new IntersectionObserver(entries => {
 
 const resize = new ResizeObserver(entries => {
   for (const { target, contentRect } of entries) {
-    const scale = Math.max(target === rail ? 2 : 1.65, contentRect.width / 900);
+    const scale = Math.max(1.65, contentRect.width / 900);
     target.width = Math.round(contentRect.width / scale);
     target.height = Math.round(contentRect.height / scale);
     scenes.get(target)(time);
@@ -80,7 +80,7 @@ const resize = new ResizeObserver(entries => {
 });
 for (const [canvas, draw] of scenes) {
   draw(0);
-  if (canvas !== screen) resize.observe(canvas);
+  if (canvas !== screen && !artwork.includes(canvas)) resize.observe(canvas);
   observer.observe(canvas);
 }
 
@@ -97,7 +97,6 @@ function motionPreference() {
   pause.title = paused ? 'Play animation' : 'Pause animation';
   pause.setAttribute('aria-label', pause.title);
   shade();
-  scenes.get(rail)(time);
   schedule();
 }
 pause.addEventListener('click', () => {
@@ -109,26 +108,35 @@ document.addEventListener('visibilitychange', schedule);
 window.addEventListener('scroll', shade, { passive: true });
 motionPreference();
 
-const projects = [...document.querySelectorAll('.files details')];
+const tools = [...document.querySelectorAll('[data-tool]')];
+function showTool(item) {
+  crt.select(item.dataset.tool);
+  for (const tool of tools) tool.classList.toggle('lit', tool === item);
+}
+showTool(tools[0]);
+for (const item of tools) {
+  item.addEventListener('pointerenter', () => showTool(item));
+  item.addEventListener('focus', () => showTool(item));
+}
+
 function readLink() {
-  const hash = location.hash === '#grid-details' ? '#gridsignal' : location.hash;
-  const linked = projects.find(item => '#' + item.id === hash);
-  if (!linked) return;
-  linked.open = true;
-  crt.select(linked.id);
-  linked.scrollIntoView({ behavior: 'instant', block: 'start' });
+  const hash = location.hash.slice(1);
+  const target = document.getElementById(hash);
+  if (target?.matches('.projects article')) target.querySelector('details').open = true;
+  if (hash === 'grid-details') target.open = true;
+  if (hash === 'restore') {
+    history.replaceState(null, '', '#supabase-backup-manager');
+    document.getElementById('supabase-backup-manager').scrollIntoView({ behavior: 'instant' });
+  }
 }
 readLink();
 window.addEventListener('hashchange', readLink);
-for (const project of projects) {
-  project.addEventListener('pointerenter', () => crt.select(project.id));
-  project.addEventListener('focusin', () => crt.select(project.id));
-  project.addEventListener('toggle', () => {
-    if (project.open) {
-      crt.select(project.id);
-      history.replaceState(null, '', '#' + project.id);
-    } else if (location.hash === '#' + project.id) {
-      history.replaceState(null, '', '#work');
-    }
+
+// Keep the address shareable without jumping when a reader opens a note.
+for (const details of document.querySelectorAll('.projects details')) {
+  const id = details.closest('article').id;
+  details.addEventListener('toggle', () => {
+    if (details.open) history.replaceState(null, '', '#' + id);
+    else if (location.hash === '#' + id) history.replaceState(null, '', '#work');
   });
 }
