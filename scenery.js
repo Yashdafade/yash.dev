@@ -4,25 +4,27 @@ const frac = n => n - Math.floor(n);
 const noise = n => frac(Math.sin(12.987 * n + 5.25) * 43758.5453);
 const { sin, cos, round } = Math;
 
-function brush(ctx) {
+export function brush(ctx) {
   return (x, y, w, h, color) => {
     ctx.fillStyle = color;
     ctx.fillRect(round(x), round(y), round(w), round(h));
   };
 }
 
-function spark(rect, x, y, size, color) {
+export function spark(rect, x, y, size, color) {
   rect(x - size, y, size * 2 + 1, 1, color);
   rect(x, y - size, 1, size * 2 + 1, color);
 }
 
 // Each bird alternates wing beats with short glides.
-function flock(rect, t, w, h, portrait) {
-  for (let i = 0; i < 9; i++) {
+export function flock(rect, t, w, h, portrait, small = false) {
+  const count = small ? 4 : 9;
+  for (let i = 0; i < count; i++) {
     const near = i < 4;
     const phase = frac(t / (near ? 18 : 31) + (near ? .27 : .78));
     const x = (near ? phase : 1 - phase) * (w + 180) - 90 + (i % 5) * 14;
-    const y = (portrait ? .58 : .53) * h + h * (.015 * sin(t * .85 + i) + .018 * sin(t * .41) + (noise(i) - .5) * .047);
+    const wave = .015 * sin(t * .85 + i) + .018 * sin(t * .41) + (noise(i) - .5) * .047;
+    const y = (portrait ? .58 : .53) * h + (small ? wave * 120 + 4 * sin(i * 2) : wave * h);
     const flap = sin(12 * t + 3 * i) * Math.min(1, 1.4 + sin(t + i));
     const color = near ? '#342245' : '#76445c';
     rect(x - 1, y, 3, 1, color);

@@ -54,8 +54,8 @@
 
       <section id="about" class="about" aria-labelledby="about-title">
         <div class="room" aria-hidden="true">
-          <img loading="lazy" src="/monsoon.webp" alt="" width="1672" height="941" />
-          <canvas id="rain"></canvas>
+          <img loading="lazy" src="/balcony.webp" alt="" width="1672" height="941" />
+          <canvas id="balcony"></canvas>
         </div>
         <div class="chapter">
           <div class="bio">
@@ -67,128 +67,134 @@
         </div>
       </section>
 
-      <section id="work" class="chapter projects" aria-labelledby="projects-heading">
-        <h2 id="projects-heading">Projects</h2>
-        <article id="schoolix" aria-labelledby="school-title">
-          <canvas width="216" height="144" aria-hidden="true"></canvas>
-          <div>
-            <p class="kind">Team project</p>
-            <h3 id="school-title">Schoolix</h3>
-            <p>Schoolix helps schools manage student records and day-to-day operations. I worked on the APIs and database workflows for fees, library, and inventory using Node.js, Express, and MySQL.</p>
-            <details>
-              <summary>How school data is organized</summary>
-              <p>The backend uses a separate MySQL database for each school and academic year.</p>
-            </details>
-          </div>
-        </article>
-        <article id="medibill" aria-labelledby="clinic-title">
-          <canvas width="216" height="144" aria-hidden="true"></canvas>
-          <div>
-            <p class="kind">Personal project</p>
-            <h3 id="clinic-title">MediBill</h3>
-            <p>I built MediBill with React and Supabase for independent doctors and small clinics. It brings patient records, bills for visits and product sales, installment payments, and revenue reports into one app.</p>
-            <details>
-              <summary>How bills and payments fit together</summary>
-              <p>Visit bills and product sales have separate records. Both can take upfront and installment payments, and each bill shows its remaining balance. PostgreSQL calculates revenue summaries for the reporting screen.</p>
-            </details>
-          </div>
-        </article>
-        <article id="gridsignal" aria-labelledby="grid-title">
-          <canvas width="216" height="144" aria-hidden="true"></canvas>
-          <div>
-            <p class="kind">Architecture case study · Simulated data</p>
-            <h3 id="grid-title">GridSignal</h3>
-            <p>Electricity demand figures can change after publication. I designed a data pipeline that preserves each revision for audits and serves one valid reading per hour.</p>
-            <details id="grid-details">
-              <summary>How a correction avoids double counting</summary>
-              <p>Suppose a supplier revises one hour’s demand from 18,420 to 19,060 MWh. The design keeps both snapshots in Parquet. A dbt model selects the latest valid reading for each authority and UTC hour.</p>
-              <p>Those two fields identify the PostgreSQL row to update. Even if the correction arrives twice, FastAPI should still return a single reading of 19,060 MWh.</p>
-            </details>
-          </div>
-        </article>
-        <article id="supabase-backup-manager" aria-labelledby="backup-title">
-          <canvas width="216" height="144" aria-hidden="true"></canvas>
-          <div>
-            <p class="kind">Open-source learning project</p>
-            <h3 id="backup-title">Supabase Backup Manager</h3>
-            <p>I built a Node.js tool that packages database tables, Auth users, and Storage files into an encrypted archive. GitHub Actions schedules the backups and saves them in a private repository.</p>
-            <details>
-              <summary>Why the tool remaps user IDs</summary>
-              <p>A user can have a different ID in the destination project. The restore script maps old IDs to new ones and updates supported fields such as user_id and owner_id before writing the rows.</p>
-            </details>
-            <a href="https://github.com/Yashdafade/Supabase-Backup-Manager">View on GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-          </div>
-        </article>
-        <article id="telcobot" aria-labelledby="bot-title">
-          <canvas width="216" height="144" aria-hidden="true"></canvas>
-          <div>
-            <p class="kind">TCS × AMD AI hackathon</p>
-            <h3 id="bot-title">TelcoBot-QLoRA</h3>
-            <p>I fine-tuned Qwen2.5-1.5B-Instruct for telecom support conversations about issues like roaming and VPN timeouts. On an AMD Instinct MI300X, I used QLoRA to train small adapters while keeping the base model weights frozen.</p>
-            <details>
-              <summary>What changed after fine-tuning?</summary>
-              <p>On 100 held-out conversations, the project reports a ROUGE-L score of 0.248 after tuning, up from 0.156. That measures wording overlap with reference replies. Whether a reply solved the customer’s problem needs a separate evaluation.</p>
-            </details>
-            <a href="https://github.com/Yashdafade/TelcoBot-QLoRA">View on GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-          </div>
-        </article>
-      </section>
-
-      <section id="skills" class="chapter skills" aria-labelledby="skills-title">
-        <h2 id="skills-title">Skills</h2>
-        <div class="desk">
-          <img loading="lazy" src="/desk.webp" width="1254" height="1254" alt="" />
-          <canvas aria-hidden="true" id="monitor" width="108" height="72"></canvas>
-          <span class="sleep" aria-hidden="true">z</span>
-          <button class="cat" type="button" aria-label="Pet the sleeping cat" hidden></button>
-          <span class="purr" role="status"></span>
-        </div>
-        <div class="inventory">
-          <a href="#gridsignal" data-tool="pipeline">
-            <h3>Data engineering</h3>
-            <p>SQL, Python, Airflow, dbt, Parquet</p>
-            <span>Pipeline design in GridSignal <svg aria-hidden="true"><use href="#down"/></svg></span>
-          </a>
-          <a href="#schoolix" data-tool="api">
-            <h3>Backend development</h3>
-            <p>Node.js, Express, TypeScript, FastAPI, Supabase</p>
-            <span>Schoolix APIs <svg aria-hidden="true"><use href="#down"/></svg></span>
-          </a>
-          <a href="#medibill" data-tool="database">
-            <h3>Databases</h3>
-            <p>PostgreSQL, MySQL, Oracle, SQL Server, backup and recovery</p>
-            <span>Billing data in MediBill <svg aria-hidden="true"><use href="#down"/></svg></span>
-          </a>
-          <a href="#experience" data-tool="report">
-            <h3>Reporting &amp; automation</h3>
-            <p>Power BI, DAX, GitHub Actions</p>
-            <span>Monitoring and automation at TCS <svg aria-hidden="true"><use href="#down"/></svg></span>
-          </a>
-        </div>
-      </section>
-
-      <section id="experience" class="chapter career" aria-labelledby="career-title">
-        <h2 id="career-title">Experience</h2>
-        <ol>
-          <li>
-            <p class="date"><time datetime="2025-01">Jan 2025</time> to present</p>
+      <div class="daylight">
+        <section id="work" class="chapter projects" aria-labelledby="projects-heading">
+          <h2 id="projects-heading">Projects</h2>
+          <article id="schoolix" aria-labelledby="school-title">
+            <canvas width="216" height="144" aria-hidden="true"></canvas>
             <div>
-              <h3>Production DBA</h3>
-              <p class="place">Tata Consultancy Services, Pune</p>
-              <p>I manage backups and recovery, review deployment scripts, and investigate slow queries across Oracle and SQL Server databases.</p>
-              <p>I also built Power BI dashboards for database monitoring and automated parts of ticket triage.</p>
+              <p class="kind">Team project</p>
+              <h3 id="school-title">Schoolix</h3>
+              <p>Schoolix helps schools manage student records and day-to-day operations. I worked on the APIs and database workflows for fees, library, and inventory using Node.js, Express, and MySQL.</p>
+              <details>
+                <summary>How school data is organized</summary>
+                <p>The backend uses a separate MySQL database for each school and academic year.</p>
+              </details>
             </div>
-          </li>
-          <li>
-            <p class="date">2020 to 2024</p>
+          </article>
+          <article id="medibill" aria-labelledby="clinic-title">
+            <canvas width="216" height="144" aria-hidden="true"></canvas>
             <div>
-              <h3>B.Tech in Instrumentation Engineering</h3>
-              <p class="place">Government College of Engineering, Amravati</p>
+              <p class="kind">Personal project</p>
+              <h3 id="clinic-title">MediBill</h3>
+              <p>I built MediBill with React and Supabase for independent doctors and small clinics. It brings patient records, bills for visits and product sales, installment payments, and revenue reports into one app.</p>
+              <details>
+                <summary>How bills and payments fit together</summary>
+                <p>Visit bills and product sales have separate records. Both can take upfront and installment payments, and each bill shows its remaining balance. PostgreSQL calculates revenue summaries for the reporting screen.</p>
+              </details>
             </div>
-          </li>
-        </ol>
-        <a class="full" href="/resume.html">Read my résumé <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-      </section>
+          </article>
+          <article id="gridsignal" aria-labelledby="grid-title">
+            <canvas width="216" height="144" aria-hidden="true"></canvas>
+            <div>
+              <p class="kind">Architecture case study · Simulated data</p>
+              <h3 id="grid-title">GridSignal</h3>
+              <p>Electricity demand figures can change after publication. I designed a data pipeline that preserves each revision for audits and serves one valid reading per hour.</p>
+              <details id="grid-details">
+                <summary>How a correction avoids double counting</summary>
+                <p>Suppose a supplier revises one hour’s demand from 18,420 to 19,060 MWh. The design keeps both snapshots in Parquet. A dbt model selects the latest valid reading for each authority and UTC hour.</p>
+                <p>Those two fields identify the PostgreSQL row to update. Even if the correction arrives twice, FastAPI should still return a single reading of 19,060 MWh.</p>
+              </details>
+            </div>
+          </article>
+          <article id="supabase-backup-manager" aria-labelledby="backup-title">
+            <canvas width="216" height="144" aria-hidden="true"></canvas>
+            <div>
+              <p class="kind">Open-source learning project</p>
+              <h3 id="backup-title">Supabase Backup Manager</h3>
+              <p>I built a Node.js tool that packages database tables, Auth users, and Storage files into an encrypted archive. GitHub Actions schedules the backups and saves them in a private repository.</p>
+              <details>
+                <summary>Why the tool remaps user IDs</summary>
+                <p>A user can have a different ID in the destination project. The restore script maps old IDs to new ones and updates supported fields such as user_id and owner_id before writing the rows.</p>
+              </details>
+              <a href="https://github.com/Yashdafade/Supabase-Backup-Manager">View on GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            </div>
+          </article>
+          <article id="telcobot" aria-labelledby="bot-title">
+            <canvas width="216" height="144" aria-hidden="true"></canvas>
+            <div>
+              <p class="kind">TCS × AMD AI hackathon</p>
+              <h3 id="bot-title">TelcoBot-QLoRA</h3>
+              <p>I fine-tuned Qwen2.5-1.5B-Instruct for telecom support conversations about issues like roaming and VPN timeouts. On an AMD Instinct MI300X, I used QLoRA to train small adapters while keeping the base model weights frozen.</p>
+              <details>
+                <summary>What changed after fine-tuning?</summary>
+                <p>On 100 held-out conversations, the project reports a ROUGE-L score of 0.248 after tuning, up from 0.156. That measures wording overlap with reference replies. Whether a reply solved the customer’s problem needs a separate evaluation.</p>
+              </details>
+              <a href="https://github.com/Yashdafade/TelcoBot-QLoRA">View on GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            </div>
+          </article>
+        </section>
+
+        <canvas id="horizon" aria-hidden="true"></canvas>
+      </div>
+
+      <div class="twilight">
+        <section id="skills" class="chapter skills" aria-labelledby="skills-title">
+          <h2 id="skills-title">Skills</h2>
+          <div class="desk">
+            <img loading="lazy" src="/desk.webp" width="1254" height="1254" alt="" />
+            <canvas aria-hidden="true" id="monitor" width="108" height="72"></canvas>
+            <span class="sleep" aria-hidden="true">z</span>
+            <button class="cat" type="button" aria-label="Pet the sleeping cat" hidden></button>
+            <span class="purr" role="status"></span>
+          </div>
+          <div class="inventory">
+            <a href="#gridsignal" data-tool="pipeline">
+              <h3>Data engineering</h3>
+              <p>SQL, Python, Airflow, dbt, Parquet</p>
+              <span>Pipeline design in GridSignal <svg aria-hidden="true"><use href="#down"/></svg></span>
+            </a>
+            <a href="#schoolix" data-tool="api">
+              <h3>Backend development</h3>
+              <p>Node.js, Express, TypeScript, FastAPI, Supabase</p>
+              <span>Schoolix APIs <svg aria-hidden="true"><use href="#down"/></svg></span>
+            </a>
+            <a href="#medibill" data-tool="database">
+              <h3>Databases</h3>
+              <p>PostgreSQL, MySQL, Oracle, SQL Server, backup and recovery</p>
+              <span>Billing data in MediBill <svg aria-hidden="true"><use href="#down"/></svg></span>
+            </a>
+            <a href="#experience" data-tool="report">
+              <h3>Reporting &amp; automation</h3>
+              <p>Power BI, DAX, GitHub Actions</p>
+              <span>Monitoring and automation at TCS <svg aria-hidden="true"><use href="#down"/></svg></span>
+            </a>
+          </div>
+        </section>
+
+        <section id="experience" class="chapter career" aria-labelledby="career-title">
+          <h2 id="career-title">Experience</h2>
+          <ol>
+            <li>
+              <p class="date"><time datetime="2025-01">Jan 2025</time> to present</p>
+              <div>
+                <h3>Production DBA</h3>
+                <p class="place">Tata Consultancy Services, Pune</p>
+                <p>I manage backups and recovery, review deployment scripts, and investigate slow queries across Oracle and SQL Server databases.</p>
+                <p>I also built Power BI dashboards for database monitoring and automated parts of ticket triage.</p>
+              </div>
+            </li>
+            <li>
+              <p class="date">2020 to 2024</p>
+              <div>
+                <h3>B.Tech in Instrumentation Engineering</h3>
+                <p class="place">Government College of Engineering, Amravati</p>
+              </div>
+            </li>
+          </ol>
+          <a class="full" href="/resume.html">Read my résumé <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </section>
+      </div>
     </main>
     <footer id="contact">
       <canvas id="night" aria-hidden="true"></canvas>

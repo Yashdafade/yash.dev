@@ -1,4 +1,4 @@
-import { rain } from './journey.js';
+import { balcony, horizon } from './journey.js';
 import { setupExtras } from './interactions.js';
 import { sunset, skyline } from './scenery.js';
 import { illustration } from './illustrations.js';
@@ -16,11 +16,13 @@ const valley = document.querySelector('#valley');
 const night = document.querySelector('#night');
 const screen = document.querySelector('#monitor');
 const crt = monitor(screen);
-const storm = document.querySelector('#rain');
+const terrace = document.querySelector('#balcony');
+const ridge = document.querySelector('#horizon');
 const artwork = [...document.querySelectorAll('.projects canvas')];
 setupExtras(reduced);
 const scenes = new Map([
-  [storm, rain(storm)],
+  [terrace, balcony(terrace)],
+  [ridge, horizon(ridge)],
   ...artwork.map(canvas => [canvas, illustration(canvas)]),
   [valley, sunset(valley, opening, portrait)],
   [screen, crt.draw],
@@ -59,7 +61,7 @@ const arrivals = new IntersectionObserver(entries => {
     target.classList.add('awake');
   }
 }, { threshold: .24 });
-for (const target of [storm.parentElement, screen, ...artwork]) arrivals.observe(target);
+for (const target of [screen, ...artwork]) arrivals.observe(target);
 
 const observer = new IntersectionObserver(entries => {
   for (const entry of entries) {
@@ -86,7 +88,7 @@ for (const [canvas, draw] of scenes) {
 
 function shade() {
   const amount = paused || reduced.matches ? 0 : Math.min(1, Math.max(0, scrollY / opening.offsetHeight));
-  opening.style.setProperty('--shade', Math.max(0, (amount - .2) * 1.23).toFixed(3));
+  opening.style.setProperty('--shade', (amount * .32).toFixed(3));
   opening.style.setProperty('--depth', (amount * 14).toFixed(2) + '%');
 }
 
