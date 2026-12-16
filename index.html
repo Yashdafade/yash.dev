@@ -1,220 +1,143 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
+    <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#ffffff" />
-    <meta name="description" content="Yash Dafade, Production DBA at TCS in Pune. Explore my work in data engineering, backend development, and database recovery." />
-    <meta property="og:title" content="Yash Dafade · Data &amp; Backend" />
-    <meta property="og:description" content="Production database work, data pipeline design, and backend projects." />
+    <meta name="theme-color" content="#fa939e" />
+    <meta name="description" content="Yash Dafade, Production DBA at TCS in Pune. Explore my work on data pipelines, database recovery, and backend APIs." />
+    <meta property="og:title" content="Yash Dafade · Data Engineering &amp; Backend Development" />
+    <meta property="og:description" content="From production databases in Pune to my projects in backup, recovery, and APIs." />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://yashdafade.vercel.app/data-glass.webp" />
+    <meta property="og:image" content="https://yashdafade.vercel.app/sunset.webp" />
     <link rel="canonical" href="https://yashdafade.vercel.app/" />
-    <link rel="icon" href="/favicon.png" type="image/png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400..800&display=swap" rel="stylesheet" />
+    <link rel="icon" href="/terminal.svg" />
+    <link rel="preload" href="/fonts/jersey.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/space.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/style.css" />
-    <title>Yash Dafade · Data &amp; Backend</title>
+    <title>Yash Dafade · Data Engineering &amp; Backend Development</title>
   </head>
-  <body>
-    <a class="skip-link" href="#content">Skip to content</a>
-    <header class="site-header" id="top">
-      <div class="header-inner shell">
-        <a class="wordmark" href="#top" aria-label="Yash Dafade home"><span class="mark" aria-hidden="true"></span>yash.dev</a>
-        <nav aria-label="Main navigation">
-          <a href="#work">Work</a>
-          <a href="#experience">Experience</a>
-          <a href="#contact">Contact</a>
-        </nav>
-        <a class="header-resume" href="/resume.html">Résumé <span class="arrow" aria-hidden="true"></span></a>
-      </div>
-    </header>
-
-    <main id="content" tabindex="-1">
-      <section class="hero shell" aria-labelledby="name">
-        <div class="hero-copy">
-          <p class="hero-location">Pune, India</p>
+  <body id="top">
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="arrow" viewBox="0 0 16 16"><path d="M3 1h12v12h-2V5h-2v2H9v2H7v2H5v2H3v2H1v-3h2v-2h2V8h2V6h2V4h2V3H3z"/></symbol>
+      <symbol id="down" viewBox="0 0 16 16"><path d="M7 0h2v12h2v-2h2V8h2v3h-2v2h-2v2H9v1H7v-1H5v-2H3v-2H1V8h2v2h2v2h2z"/></symbol>
+      <symbol id="pin" viewBox="0 0 16 18"><path fill-rule="evenodd" d="M5 0h6v2h2v2h2v6h-2v2h-2v3H9v2H7v-2H5v-3H3v-2H1V4h2V2h2zm1 5v4h4V5z"/></symbol>
+    </svg>
+    <a class="skip" href="#work">Skip to work</a>
+    <main>
+      <section class="opening" aria-labelledby="name">
+        <div class="world" aria-hidden="true">
+          <picture>
+            <source media="(max-aspect-ratio: 1/1)" srcset="/hills.webp" />
+            <img fetchpriority="high" src="/sunset.webp" alt="" />
+          </picture>
+          <canvas id="valley"></canvas>
+        </div>
+        <header>
+          <a class="brand" href="#top" aria-label="yash.dev home"><img src="/terminal.svg" width="38" height="38" alt="" /><span>yash.dev</span></a>
+          <nav aria-label="Portfolio">
+            <a href="#work">Work</a>
+            <a href="#experience">Experience</a>
+            <a href="#contact">Contact</a>
+          </nav>
+          <a class="resume" href="/resume.html">Résumé <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </header>
+        <div class="intro">
           <h1 id="name">Yash Dafade</h1>
-          <p class="hero-role">Data engineering &amp; backend development</p>
-          <p class="hero-intro">I’m a Production DBA at TCS, working with Oracle and SQL Server. My projects cover pipeline design, APIs, and backup tools.</p>
-          <div class="hero-links">
-            <a class="button button-primary" href="#work">Explore work <span class="arrow arrow-down" aria-hidden="true"></span></a>
-            <a class="button button-outline" href="/resume.html">View résumé <span class="arrow" aria-hidden="true"></span></a>
-          </div>
+          <p class="focus">Data Engineering <span>&amp; Backend Development</span></p>
+          <p class="location">Production DBA at TCS <svg aria-hidden="true"><use href="#pin"/></svg> Pune, India</p>
+          <a class="play" href="#work">Explore work <svg aria-hidden="true"><use href="#down"/></svg></a>
         </div>
+        <button class="pause" aria-label="Pause animation" title="Pause animation" hidden></button>
+      </section>
 
-        <figure class="field" aria-labelledby="live-grid-title">
-          <div class="grid-feed-head">
+      <section id="work" class="chapter projects" aria-labelledby="projects-heading">
+        <h2 id="projects-heading">Selected work</h2>
+        <div class="desk" aria-hidden="true">
+          <img loading="lazy" src="/desk.webp" width="1254" height="1254" alt="" />
+          <canvas id="monitor" width="108" height="72"></canvas>
+          <span class="sleep">z</span>
+        </div>
+        <div class="files">
+          <details id="supabase-backup-manager">
+            <summary><h3>Supabase Backup Manager</h3><span>Backing up and restoring a Supabase project</span></summary>
+            <div class="notes">
+              <p>Restoring users can give them new Auth IDs. What happens to the records that still point to their old IDs?</p>
+              <p>I built a Node.js command-line tool to back up tables, Auth users, and Storage files. During restore it maps old user IDs to new ones and updates supported references.</p>
+              <p class="kind">Open-source learning project</p>
+              <a href="https://github.com/Yashdafade/Supabase-Backup-Manager">View on GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            </div>
+          </details>
+          <details id="schoolix">
+            <summary><h3>Schoolix</h3><span>APIs for school operations</span></summary>
+            <div class="notes">
+              <p>School staff needed to issue invoices, track library loans, and manage inventory. I worked on the team building these workflows with Node.js, Express, and PostgreSQL.</p>
+              <p>I also prototyped a way for staff to ask questions in plain language. The SQL queries accounted for the user’s role when retrieving records.</p>
+              <p class="kind">Team project, 2024</p>
+            </div>
+          </details>
+          <details id="medibill">
+            <summary><h3>MediBill</h3><span>Keeping clinic billing records private</span></summary>
+            <div class="notes">
+              <p>Two clinics can share a database. They shouldn’t see each other’s invoices.</p>
+              <p>I designed the PostgreSQL schema and used row-level security to restrict access to each clinic’s records. I encrypted sensitive fields and wrote the TypeScript API using Supabase Edge Functions.</p>
+              <p class="kind">Personal project</p>
+            </div>
+          </details>
+          <details id="gridsignal">
+            <summary><h3>GridSignal</h3><span>Handling late corrections in a data pipeline</span></summary>
+            <div class="notes" id="grid-details">
+              <p>In this architecture study, a supplier revises an hourly demand reading after publication. How do you preserve the original without counting the hour twice?</p>
+              <p>My design keeps both snapshots in Parquet. A dbt model picks the latest valid reading for each authority and UTC hour. PostgreSQL updates the matching row, which FastAPI serves to readers.</p>
+              <p class="kind">Architecture case study with simulated data</p>
+            </div>
+          </details>
+          <details id="telcobot">
+            <summary><h3>TelcoBot-QLoRA</h3><span>Fine-tuning a model for telecom support</span></summary>
+            <div class="notes">
+              <p>I fine-tuned Qwen2.5 on telecom support conversations using an AMD Instinct MI300X. QLoRA let me train small adapters while keeping the quantized base weights frozen.</p>
+              <p class="kind">TCS × AMD AI hackathon</p>
+              <a href="https://github.com/Yashdafade/TelcoBot-QLoRA">View on GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section id="experience" class="chapter career" aria-labelledby="career-title">
+        <h2 id="career-title">Experience</h2>
+        <ol>
+          <li>
+            <p class="date"><time datetime="2025-01">Jan 2025</time> to present</p>
             <div>
-              <h2 id="live-grid-title">California ISO grid demand</h2>
-              <p class="grid-feed-value"><strong id="grid-value">—</strong> <span>MW</span></p>
-              <p class="grid-feed-time">
-                <time id="grid-reading-time" hidden></time>
-                <span id="grid-feed-message">Awaiting a measured reading</span>
-              </p>
+              <h3>Production DBA</h3>
+              <p class="place">Tata Consultancy Services, Pune</p>
+              <p>I look after Oracle databases on Linux and SQL Server on Windows. I check scripts before deployments, handle backups and recovery, and investigate slow queries.</p>
+              <p>I also built Power BI dashboards for database monitoring and automated parts of ticket triage in ServiceNow and Ivanti.</p>
             </div>
-            <span class="grid-feed-state" id="grid-state">Unavailable</span>
-          </div>
-          <div class="field-image" data-pointer="scan">
-            <div class="field-visual">
-              <div class="grid-feed-bars" id="grid-feed-bars" aria-hidden="true"></div>
+          </li>
+          <li>
+            <p class="date">2020 to 2024</p>
+            <div>
+              <h3>B.Tech in Instrumentation Engineering</h3>
+              <p class="place">Government College of Engineering, Amravati</p>
             </div>
-            <span class="field-caption" id="grid-chart-caption">Measured demand · 5-minute intervals</span>
-            <button type="button" class="field-rotate" hidden>Rotate 3D chart</button>
-          </div>
-          <figcaption class="grid-feed-footer">
-            <div class="grid-feed-links">
-              <a href="https://www.caiso.com/todays-outlook">CAISO source <span class="arrow" aria-hidden="true"></span></a>
-              <a href="#gridsignal">GridSignal case study <span class="arrow arrow-down" aria-hidden="true"></span></a>
-            </div>
-            <button type="button" class="grid-refresh" hidden data-pointer="refresh">Refresh data</button>
-          </figcaption>
-          <span class="sr-only" id="grid-status" role="status"></span>
-          <ol class="sr-only" id="grid-readings-list" aria-label="Recent California ISO demand readings"></ol>
-        </figure>
-      </section>
-
-      <section class="work-section" id="work" aria-labelledby="work-title">
-        <div class="shell">
-          <div class="section-heading" data-reveal>
-            <h2 id="work-title">Selected work</h2>
-            <p>Projects in data pipelines, APIs, and database recovery.</p>
-          </div>
-          <div class="featured-projects">
-            <article class="feature" id="supabase-backup-manager" aria-labelledby="backup-title" data-reveal>
-              <a href="https://github.com/Yashdafade/Supabase-Backup-Manager" class="project-art backup-art" data-pointer="open" aria-label="Open the Supabase Backup Manager GitHub repository">
-                <div class="backup-diagram" aria-hidden="true">
-                  <div class="backup-inputs"><span>Tables</span><span>Auth</span><span>Storage</span></div>
-                  <div class="backup-path"></div>
-                  <div class="archive"><span class="archive-mark"></span><span>Backup</span></div>
-                  <div class="backup-path restore-path"></div>
-                  <div class="restore"><span>Restore</span><small>Remap Auth IDs</small></div>
-                </div>
-                <span class="art-arrow arrow" aria-hidden="true"></span>
-              </a>
-              <div class="feature-copy">
-                <p class="project-kind">Open-source learning project</p>
-                <h3 id="backup-title">Supabase Backup Manager</h3>
-                <p>Built a Node.js toolkit to back up Supabase tables, Auth users, and Storage files, with a restore step that remaps supported Auth references.</p>
-                <a class="text-link" href="https://github.com/Yashdafade/Supabase-Backup-Manager">View repository <span class="arrow" aria-hidden="true"></span></a>
-              </div>
-            </article>
-
-            <article class="feature" id="gridsignal" aria-labelledby="grid-title" data-reveal>
-              <a href="#grid-details" class="project-art grid-art" data-pointer="open" aria-label="Open GridSignal architecture details">
-                <div class="grid-diagram" aria-hidden="true">
-                  <div class="grid-measurement"><span>Revised reading</span><strong>19,060 <small>MWh</small></strong></div>
-                  <div class="grid-bars">
-                    <i style="--height:22%"></i><i style="--height:29%"></i><i style="--height:34%"></i><i style="--height:31%"></i>
-                    <i style="--height:28%"></i><i style="--height:35%"></i><i style="--height:45%"></i><i style="--height:49%"></i>
-                    <i style="--height:53%"></i><i style="--height:66%"></i><i style="--height:55%"></i><i style="--height:61%"></i>
-                    <i style="--height:71%"></i><i style="--height:77%"></i><i style="--height:88%" class="revised"></i><i style="--height:74%"></i>
-                    <i style="--height:67%"></i><i style="--height:59%"></i><i style="--height:48%"></i><i style="--height:39%"></i>
-                  </div>
-                </div>
-                <span class="art-arrow arrow arrow-corner" aria-hidden="true"></span>
-              </a>
-              <div class="feature-copy">
-                <p class="project-kind">Architecture case study · Simulated data</p>
-                <h3 id="grid-title">GridSignal</h3>
-                <p>Designed a pipeline for tracing a correction to hourly electricity demand from its source snapshot to a FastAPI endpoint.</p>
-                <details id="grid-details">
-                  <summary>Read the architecture</summary>
-                  <p>Keep both source snapshots in Parquet, select the latest valid reading with dbt, then update the existing PostgreSQL row using balancing authority and UTC hour as keys.</p>
-                  <p>In the simulated example, demand moves from 18,420 to 19,060 MWh. Replaying the correction still produces one record for that hour.</p>
-                </details>
-              </div>
-            </article>
-          </div>
-
-          <div class="project-list" aria-label="More projects">
-            <article class="project-row" id="schoolix" aria-labelledby="schoolix-title" data-reveal>
-              <div class="project-row-title">
-                <h3 id="schoolix-title">Schoolix</h3>
-                <p class="project-kind">Team project · 2024</p>
-              </div>
-              <div class="project-row-copy">
-                <p>Built Node.js APIs and database workflows for billing, invoicing, library, and inventory in a school management platform.</p>
-                <details>
-                  <summary>Technical notes <span class="sr-only">for Schoolix</span></summary>
-                  <p>Worked with Express and PostgreSQL. I also prototyped attendance with face embeddings and a natural-language query tool with role-aware SQL.</p>
-                </details>
-              </div>
-            </article>
-            <article class="project-row" id="medibill" aria-labelledby="medibill-title" data-reveal>
-              <div class="project-row-title">
-                <h3 id="medibill-title">MediBill</h3>
-                <p class="project-kind">Personal project</p>
-              </div>
-              <div class="project-row-copy">
-                <p>Designed a PostgreSQL schema and TypeScript API for clinic billing.</p>
-                <details>
-                  <summary>Technical notes <span class="sr-only">for MediBill</span></summary>
-                  <p>Used row-level security to limit access to billing records, field-level encryption for sensitive data, and Supabase Edge Functions for the API.</p>
-                </details>
-              </div>
-            </article>
-            <article class="project-row" id="telcobot" aria-labelledby="telcobot-title" data-reveal>
-              <div class="project-row-title">
-                <h3 id="telcobot-title">TelcoBot-QLoRA</h3>
-                <p class="project-kind">TCS × AMD AI hackathon</p>
-              </div>
-              <div class="project-row-copy">
-                <p>Fine-tuned Qwen2.5 for telecom support conversations using QLoRA on an AMD Instinct MI300X.</p>
-                <a class="text-link" href="https://github.com/Yashdafade/TelcoBot-QLoRA">View repository <span class="arrow" aria-hidden="true"></span></a>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="experience-section" id="experience" aria-labelledby="experience-title">
-        <div class="shell">
-          <div class="section-heading" data-reveal>
-            <h2 id="experience-title">Experience</h2>
-            <a class="text-link" href="/resume.html">Full résumé <span class="arrow" aria-hidden="true"></span></a>
-          </div>
-          <ol class="career">
-            <li data-reveal>
-              <p class="career-date"><time datetime="2025-01">Jan 2025</time> to present</p>
-              <div>
-                <h3>Production DBA</h3>
-                <p class="career-org">Tata Consultancy Services · Pune</p>
-                <p>I manage Oracle on Linux and SQL Server on Windows across development, staging, and production. My work includes validating deployment scripts, handling backup and recovery, and tuning database performance.</p>
-                <p>I’ve also built Power BI dashboards for database monitoring and automated recurring ticket-triage steps in ServiceNow and Ivanti.</p>
-              </div>
-            </li>
-            <li data-reveal>
-              <p class="career-date">2020 to 2024</p>
-              <div>
-                <h3>B.Tech, Instrumentation Engineering</h3>
-                <p class="career-org">Government College of Engineering, Amravati</p>
-                <p>I studied backend development alongside my engineering degree.</p>
-              </div>
-            </li>
-          </ol>
-        </div>
+          </li>
+        </ol>
+        <a class="full" href="/resume.html">Read my résumé <svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </section>
     </main>
-
-    <footer class="site-footer" id="contact">
-      <div class="shell footer-inner">
-        <div>
-          <h2>Let’s talk</h2>
-          <p>I’m open to data engineering and backend roles.</p>
-        </div>
-        <div class="footer-links">
-          <a class="email" href="mailto:yashdafade93@gmail.com">yashdafade93@gmail.com <span class="arrow" aria-hidden="true"></span></a>
-          <div>
-            <a href="https://github.com/Yashdafade">GitHub <span class="arrow" aria-hidden="true"></span></a>
-            <a href="https://www.linkedin.com/in/yash-dafade-992ab2209/">LinkedIn <span class="arrow" aria-hidden="true"></span></a>
-            <a href="#top">Back to top <span class="arrow arrow-up" aria-hidden="true"></span></a>
-          </div>
+    <footer id="contact">
+      <canvas id="night" aria-hidden="true"></canvas>
+      <div class="closing">
+        <h2>Get in touch</h2>
+        <p>I’m open to data engineering and backend roles.</p>
+        <a class="email" href="mailto:yashdafade93@gmail.com">yashdafade93@gmail.com</a>
+        <div class="links">
+          <a href="https://github.com/Yashdafade">GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="https://www.linkedin.com/in/yash-dafade-992ab2209/">LinkedIn <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="#top">Back to top <svg class="up" aria-hidden="true"><use href="#down"/></svg></a>
         </div>
       </div>
     </footer>
-    <div class="field-pointer" aria-hidden="true"><span></span></div>
     <script type="module" src="/main.js"></script>
   </body>
 </html>
