@@ -72,13 +72,12 @@
         <article id="schoolix" aria-labelledby="school-title">
           <canvas width="216" height="144" aria-hidden="true"></canvas>
           <div>
-            <p class="kind">Team project · 2024</p>
+            <p class="kind">Team project</p>
             <h3 id="school-title">Schoolix</h3>
-            <p>School staff use the same platform to issue invoices, track library loans, and manage inventory. I built the backend APIs and database workflows for those tasks with Node.js, Express, and PostgreSQL.</p>
+            <p>Schoolix helps schools manage student records and day-to-day operations. I worked on the APIs and database workflows for fees, library, and inventory using Node.js, Express, and MySQL.</p>
             <details>
-              <summary>How I handled staff permissions</summary>
-              <p>I prototyped a way for staff to ask questions in plain language. For a request like “show unpaid invoices,” the SQL query accounts for the staff member’s role when deciding which records to return.</p>
-              <p>I also built an attendance prototype. A separate Python service handles face comparisons, and the Node.js backend calls it over HTTP.</p>
+              <summary>How school data is organized</summary>
+              <p>The backend uses a separate MySQL database for each school and academic year.</p>
             </details>
           </div>
         </article>
@@ -87,11 +86,10 @@
           <div>
             <p class="kind">Personal project</p>
             <h3 id="clinic-title">MediBill</h3>
-            <p>Two clinics can share a billing system while keeping their invoices private. I designed the PostgreSQL schema and built a TypeScript API with Supabase Edge Functions.</p>
+            <p>I built MediBill with React and Supabase for independent doctors and small clinics. It brings patient records, bills for visits and product sales, installment payments, and revenue reports into one app.</p>
             <details>
-              <summary>What if someone changes an invoice ID?</summary>
-              <p>I used PostgreSQL row-level security to restrict which invoices a clinic can read. The database applies those rules even if a request names an invoice from another clinic.</p>
-              <p>I also encrypted sensitive fields within the billing records.</p>
+              <summary>How bills and payments fit together</summary>
+              <p>Visit bills and product sales have separate records. Both can take upfront and installment payments, and each bill shows its remaining balance. PostgreSQL calculates revenue summaries for the reporting screen.</p>
             </details>
           </div>
         </article>
@@ -158,8 +156,8 @@
           </a>
           <a href="#medibill" data-tool="database">
             <h3>Databases</h3>
-            <p>PostgreSQL, Oracle, SQL Server, backup and recovery</p>
-            <span>Access control in MediBill <svg aria-hidden="true"><use href="#down"/></svg></span>
+            <p>PostgreSQL, MySQL, Oracle, SQL Server, backup and recovery</p>
+            <span>Billing data in MediBill <svg aria-hidden="true"><use href="#down"/></svg></span>
           </a>
           <a href="#experience" data-tool="report">
             <h3>Reporting &amp; automation</h3>
