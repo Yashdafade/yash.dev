@@ -57,7 +57,13 @@
   .bio { width: 100%; max-width: 570px; padding: 36px 0 40px; margin: auto; }
   .bio p { max-width: none; }
   .bio h2 { font-size: min(15vw, 88px); }
-  .room { position: relative; width: 100%; aspect-ratio: 1.04; }
+  .room {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1.04;
+    mask: linear-gradient(black, black) top / 100% calc(100% - 39px) no-repeat,
+          url('/dither.svg') bottom / 96px 40px repeat-x;
+  }
   .room img, .room canvas { right: 0; width: 171%; }
 }
 @media (max-width: 740px) {

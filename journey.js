@@ -78,11 +78,6 @@ export function horizon(canvas) {
   function terrain(w,h) {
     landscape.width = w;
     landscape.height = h;
-    const x = w*.72, y = h*.46, radius = round(h*.2);
-    for (let row = -radius; row <= radius; row++) {
-      const half = round(Math.sqrt(radius*radius - row*row));
-      paint(x - half, y + row, 2*half, 1, '#fff6bd');
-    }
     for (const [layer, color] of ['#fa9376','#ca6580','#804573','#443465'].entries()) {
       for (let i=0; i<w; i+=2) {
         const u = i/w;
@@ -102,10 +97,15 @@ export function horizon(canvas) {
       paint(i, Math.max(rail+1,top), 2, h, '#132451');
     }
   }
-  return t => {
+  return (t, progress) => {
     const w = canvas.width, h = canvas.height;
     if (landscape.width !== w || landscape.height !== h) terrain(w,h);
     ctx.clearRect(0, 0, w, h);
+    const sunX = w*(.66 + .12*progress), sunY = h*(.24 + .52*progress), radius = round(h*.2);
+    for (let row = -radius; row <= radius; row++) {
+      const half = round(Math.sqrt(radius*radius - row*row));
+      rect(sunX - half, sunY + row, 2*half, 1, '#fff6bd');
+    }
     ctx.drawImage(landscape, 0, 0);
     flock(rect, t, w, h*.52, false, true);
     const y = round(h*.72);

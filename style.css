@@ -58,7 +58,7 @@ canvas { image-rendering: pixelated; }
 .opening::after {
   content: '';
   z-index: -1;
-  background: linear-gradient(transparent 92%, #120e2d91), linear-gradient(rgb(37 16 75 / var(--shade, 0)), rgb(15 12 43 / var(--shade, 0)));
+  background: linear-gradient(transparent 91%, #17142f), linear-gradient(rgb(37 16 75 / var(--shade, 0)), rgb(15 12 43 / var(--shade, 0)));
 }
 header {
   display: grid;
@@ -304,6 +304,26 @@ footer {
   .world { width: max(100%, 700px); height: 100%; }
 }
 
+/* Each painted boundary overlaps the next scene, keeping the text clear. */
+.passage {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+  display: block;
+  width: 100%;
+  height: var(--height);
+}
+#canopy {
+  --height: clamp(82px, 12vw, 206px);
+  margin-block: -1px calc(var(--height) * -.68);
+}
+#cloudbank {
+  --height: clamp(96px, 13vw, 236px);
+  margin-block: calc(var(--height) * -.34) -1px;
+}
+@media (max-width: 940px) {
+  .about .bio { padding-bottom: max(44px, 6vw); }
+}
 .twilight {
   position: relative;
   isolation: isolate;

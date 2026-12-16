@@ -87,11 +87,15 @@ function paperPlane(ctx, rect, t, w, h, portrait) {
       h * ((portrait ? .78 : .72) - .15 * (1 - Math.exp(-u * 8)) - .06 * sin(drift * 1.43))
     ];
   };
+  glider(ctx, rect, stage, path, portrait ? .82 : 1.2);
+}
+
+export function glider(ctx, rect, stage, path, scale, outline) {
   const trail = Math.floor(stage * 86);
   for (let i = 2; i < 13 && trail > i; i++) {
     const [x, y] = path((trail - i) / 86);
     ctx.globalAlpha = 1 - i / 13;
-    rect(x, y, 2, 1, '#fff9ce');
+    rect(x, y, 2, 1, outline || '#fff9ce');
   }
   ctx.globalAlpha = 1;
   const [x,y] = path(stage);
@@ -99,14 +103,27 @@ function paperPlane(ctx, rect, t, w, h, portrait) {
   ctx.save();
   ctx.translate(round(x), round(y));
   ctx.rotate(Math.atan2(y - nextY, x - nextX));
-  const size = Math.min(1, stage * 10) * (portrait ? .82 : 1.2);
+  const size = Math.min(1, stage * 10) * scale;
   ctx.scale(size,size);
-  // Offset paper folds catch the orange sunset.
-  for (let i = 0; i < 14; i++) {
-    const edge = Math.floor(i * .38);
-    rect(i - 7, -edge, 1, edge + 1, '#fff8d2');
-    rect(i - 7, 0, 1, edge, '#da7057');
-    rect(i - 7, 0, 1, Math.floor(edge * .67), '#ffcf93');
+  // Two wings meet at the nose, with a deep notch at the trailing edge.
+  const wing = [
+    '             xxx',
+    '          xxxwwx',
+    '       xxxwwwwx',
+    '    xxxwwwwwx',
+    ' xxxwwwwwxxx',
+    'xwwwwwxxxooox',
+    ' xxxxooowwwwxx',
+    '     xxxoowwwwx',
+    '        xxxoowwx',
+    '           xxxxx',
+  ];
+  const paper = { x: outline || '#c05552', w: '#fffbe4', o: '#f4955c' };
+  for (let row=0; row<wing.length; row++) {
+    for (let col=0; col<wing[row].length; col++) {
+      const color = paper[wing[row][col]];
+      if (color) rect(col-8, row-5, 1, 1, color);
+    }
   }
   ctx.restore();
 }

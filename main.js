@@ -1,3 +1,4 @@
+import { canopy, clouds } from './transitions.js';
 import { balcony, horizon } from './journey.js';
 import { setupExtras } from './interactions.js';
 import { sunset, skyline } from './scenery.js';
@@ -18,10 +19,15 @@ const screen = document.querySelector('#monitor');
 const crt = monitor(screen);
 const terrace = document.querySelector('#balcony');
 const ridge = document.querySelector('#horizon');
+const trees = document.querySelector('#canopy');
+const bank = document.querySelector('#cloudbank');
+const passages = new Map([[trees, .5], [bank, .5], [ridge, .5]]);
 const artwork = [...document.querySelectorAll('.projects canvas')];
 setupExtras(reduced);
 const scenes = new Map([
   [terrace, balcony(terrace)],
+  [trees, canopy(trees)],
+  [bank, clouds(bank)],
   [ridge, horizon(ridge)],
   ...artwork.map(canvas => [canvas, illustration(canvas)]),
   [valley, sunset(valley, opening, portrait)],
@@ -40,7 +46,7 @@ function animate(now) {
   if (now - previous >= 1000 / 30 - 1) {
     time += Math.min(80, now - previous) / 1000;
     previous = now;
-    for (const canvas of visible) scenes.get(canvas)(time);
+    for (const canvas of visible) scenes.get(canvas)(time, passages.get(canvas));
   }
   frame = requestAnimationFrame(animate);
 }
@@ -76,18 +82,28 @@ const resize = new ResizeObserver(entries => {
     const scale = Math.max(1.65, contentRect.width / 900);
     target.width = Math.round(contentRect.width / scale);
     target.height = Math.round(contentRect.height / scale);
-    scenes.get(target)(time);
+    scenes.get(target)(time, passages.get(target));
   }
-  shade();
+  updateScroll();
 });
 for (const [canvas, draw] of scenes) {
-  draw(0);
+  draw(0, passages.get(canvas));
   if (canvas !== screen && !artwork.includes(canvas)) resize.observe(canvas);
   observer.observe(canvas);
 }
 
-function shade() {
-  const amount = paused || reduced.matches ? 0 : Math.min(1, Math.max(0, scrollY / opening.offsetHeight));
+function updateScroll() {
+  const still = paused || reduced.matches;
+  // A crossing runs from first appearance to the last pixel leaving the viewport.
+  for (const canvas of passages.keys()) {
+    const { top, height } = canvas.getBoundingClientRect();
+    const position = (innerHeight - top) / (innerHeight + height);
+    const progress = still ? .5 : Math.min(1, Math.max(0, position));
+    if (passages.get(canvas) === progress) continue;
+    passages.set(canvas, progress);
+    if (still) scenes.get(canvas)(time, progress);
+  }
+  const amount = still ? 0 : Math.min(1, Math.max(0, scrollY / opening.offsetHeight));
   opening.style.setProperty('--shade', (amount * .32).toFixed(3));
   opening.style.setProperty('--depth', (amount * 14).toFixed(2) + '%');
 }
@@ -98,7 +114,7 @@ function motionPreference() {
   document.body.classList.toggle('paused', paused || reduced.matches);
   pause.title = paused ? 'Play animation' : 'Pause animation';
   pause.setAttribute('aria-label', pause.title);
-  shade();
+  updateScroll();
   schedule();
 }
 pause.addEventListener('click', () => {
@@ -107,7 +123,8 @@ pause.addEventListener('click', () => {
 });
 reduced.addEventListener('change', motionPreference);
 document.addEventListener('visibilitychange', schedule);
-window.addEventListener('scroll', shade, { passive: true });
+window.addEventListener('resize', updateScroll);
+window.addEventListener('scroll', updateScroll, { passive: true });
 motionPreference();
 
 const tools = [...document.querySelectorAll('[data-tool]')];
@@ -138,6 +155,7 @@ window.addEventListener('hashchange', readLink);
 for (const details of document.querySelectorAll('.projects details')) {
   const id = details.closest('article').id;
   details.addEventListener('toggle', () => {
+    updateScroll();
     if (details.open) history.replaceState(null, '', '#' + id);
     else if (location.hash === '#' + id) history.replaceState(null, '', '#work');
   });
