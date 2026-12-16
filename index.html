@@ -44,29 +44,34 @@
           </div>
         </div>
 
-        <figure class="field" aria-label="Illustrated example of a request to read a database record">
+        <figure class="field" aria-labelledby="live-grid-title">
+          <div class="grid-feed-head">
+            <div>
+              <h2 id="live-grid-title">California ISO grid demand</h2>
+              <p class="grid-feed-value"><strong id="grid-value">—</strong> <span>MW</span></p>
+              <p class="grid-feed-time">
+                <time id="grid-reading-time" hidden></time>
+                <span id="grid-feed-message">Awaiting a measured reading</span>
+              </p>
+            </div>
+            <span class="grid-feed-state" id="grid-state">Unavailable</span>
+          </div>
           <div class="field-image" data-pointer="scan">
             <div class="field-visual">
-              <img src="/data-glass.webp" alt="" width="1200" height="900" fetchpriority="high" />
+              <div class="grid-feed-bars" id="grid-feed-bars" aria-hidden="true"></div>
             </div>
-            <span class="field-axis field-axis-top" aria-hidden="true"></span>
-            <span class="field-axis field-axis-bottom" aria-hidden="true"></span>
-            <span class="field-sweep" aria-hidden="true"></span>
-            <span class="field-caption">Example request <code>GET /records/42</code></span>
-            <button type="button" class="field-rotate" hidden>Rotate 3D model</button>
+            <span class="field-caption" id="grid-chart-caption">Measured demand · 5-minute intervals</span>
+            <button type="button" class="field-rotate" hidden>Rotate 3D chart</button>
           </div>
-          <figcaption class="trace-box">
-            <ol class="trace-steps" aria-label="Request steps">
-              <li>Client</li>
-              <li>API</li>
-              <li>Database</li>
-              <li>Response</li>
-            </ol>
-            <button type="button" class="trace-control" aria-describedby="trace-status" hidden data-pointer="play">
-              <span aria-hidden="true" class="trace-play"></span> Trace a request
-            </button>
-            <span class="sr-only" id="trace-status" role="status"></span>
+          <figcaption class="grid-feed-footer">
+            <div class="grid-feed-links">
+              <a href="https://www.caiso.com/todays-outlook">CAISO source <span class="arrow" aria-hidden="true"></span></a>
+              <a href="#gridsignal">GridSignal case study <span class="arrow arrow-down" aria-hidden="true"></span></a>
+            </div>
+            <button type="button" class="grid-refresh" hidden data-pointer="refresh">Refresh data</button>
           </figcaption>
+          <span class="sr-only" id="grid-status" role="status"></span>
+          <ol class="sr-only" id="grid-readings-list" aria-label="Recent California ISO demand readings"></ol>
         </figure>
       </section>
 

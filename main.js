@@ -2,6 +2,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
+import { connectGridFeed } from './grid-feed.js';
 
 const view = new URLSearchParams(window.location.search).get('view');
 
@@ -9,71 +10,23 @@ if (view === 'resume') {
   window.location.replace('/resume.html');
 } else {
   gsap.registerPlugin(ScrollTrigger);
-  setupTrace();
+  const gridFeed = connectGridFeed();
   setupProjectLinks();
   setupMotion();
-  loadDataModel();
+  loadDataModel(gridFeed);
 }
 
-function setupTrace() {
-  const trigger = document.querySelector('.trace-control');
-  const steps = Array.from(document.querySelectorAll('.trace-steps li'));
-  const sweep = document.querySelector('.field-sweep');
-  const field = sweep.parentElement;
-  const status = document.querySelector('#trace-status');
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let run;
-
-  function showStep(activeStep) {
-    steps.forEach((step, index) => step.toggleAttribute('data-stage', index <= activeStep));
-    field.dispatchEvent(new CustomEvent('trace-step', { detail: activeStep }));
-  }
-
-  function finish() {
-    gsap.set(sweep, { opacity: 0 });
-    status.textContent = 'Example complete. The API returned the requested record.';
-  }
-
-  trigger.hidden = false;
-  trigger.addEventListener('click', () => {
-    run?.kill();
-    status.textContent = '';
-    showStep(-1);
-
-    if (reduceMotion.matches) {
-      showStep(steps.length - 1);
-      finish();
-      return;
-    }
-
-    run = gsap.timeline({ onComplete: finish });
-    run.fromTo(sweep, { y: 0, opacity: 0 }, {
-      y: () => sweep.parentElement.clientHeight,
-      opacity: 0.8,
-      duration: 1.4,
-      ease: 'power1.inOut',
-    });
-    steps.forEach((_, index) => run.call(showStep, [index], index * 0.45));
-  });
-
-  reduceMotion.addEventListener('change', ({ matches }) => {
-    if (!matches || !run?.isActive()) return;
-    run.kill();
-    showStep(steps.length - 1);
-    finish();
-  });
-}
-
-function loadDataModel() {
+function loadDataModel(renderReadings) {
   const field = document.querySelector('.field-image');
   const visible = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) return;
     visible.disconnect();
 
     import('./data-model.js').then(({ mountDataModel }) => {
-      mountDataModel(field);
+      const updateChart = mountDataModel(field);
+      if (updateChart) renderReadings(updateChart);
     }).catch(() => {
-      // The still image is already visible if the 3D renderer cannot load.
+      // The measured readings also render as a regular chart.
     });
   }, { rootMargin: '80px' });
   visible.observe(field);

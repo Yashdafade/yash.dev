@@ -64,48 +64,24 @@ function makeDataStack() {
     group.add(screw);
   }
 
-  const cell = plateGeometry(0.25, 0.22, 0.048, 0.026, 0.018);
-  const cellMaterial = new THREE.MeshPhysicalMaterial({
-    color: 0x71b297, roughness: 0.2, metalness: 0.31, clearcoat: 0.8,
+  const barGeometry = new THREE.BoxGeometry(0.255, 1, 1.03);
+  const barMaterial = new THREE.MeshPhysicalMaterial({
+    color: 0x63bda0, roughness: 0.22, metalness: 0.15, clearcoat: 0.7,
   });
-  for (let row = 0; row < 3; row++) {
-    for (let column = 0; column < 3; column++) {
-      const key = new THREE.Mesh(cell, cellMaterial);
-      key.position.set(-1.65 + column * 0.36, top + 0.17, -0.83 + row * 0.34);
-      group.add(key);
-    }
-  }
+  const latestMaterial = new THREE.MeshPhysicalMaterial({
+    color: 0x16815b, roughness: 0.19, metalness: 0.2, clearcoat: 0.8,
+  });
+  const chartFloor = top + 0.162;
+  const columns = Array.from({ length: 12 }, (_, index) => {
+    const bar = new THREE.Mesh(barGeometry, barMaterial);
+    bar.position.set(-1.98 + index * 0.36, chartFloor, -0.1);
+    bar.scale.y = 0.001;
+    bar.visible = false;
+    group.add(bar);
+    return bar;
+  });
 
-  const slot = plateGeometry(1.47, 0.055, 0.025, 0.012, 0.012);
-  for (const z of [-0.91, 0.85]) {
-    const detail = new THREE.Mesh(slot, cellMaterial);
-    detail.position.set(0.6, top + 0.165, z);
-    group.add(detail);
-  }
-
-  const points = [[-2.02, 0.68], [-0.75, 0.68], [-0.42, 0.47], [-0.27, 0.01], [0.11, -0.2], [1.64, -0.2]];
-  const path = new THREE.CatmullRomCurve3(points.map(([x, z]) => new THREE.Vector3(x, top + 0.176, z)));
-  const circuit = new THREE.Mesh(
-    new THREE.TubeGeometry(path, 52, 0.022, 8, false),
-    new THREE.MeshStandardMaterial({ color: 0x13996d, emissive: 0x056443, emissiveIntensity: 0.34, roughness: 0.3 }),
-  );
-  group.add(circuit);
-
-  const endpoint = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.2, 0.2, 0.1, 32),
-    new THREE.MeshStandardMaterial({ color: 0x50d5a3, metalness: 0.28, roughness: 0.25 }),
-  );
-  endpoint.position.copy(path.getPoint(1));
-  endpoint.position.y += 0.023;
-  group.add(endpoint);
-
-  const signal = new THREE.Mesh(
-    new THREE.SphereGeometry(0.078, 16, 12),
-    new THREE.MeshBasicMaterial({ color: 0xeaffbb }),
-  );
-  signal.visible = false;
-  group.add(signal);
-  return { group, signal, path };
+  return { group, columns, chartFloor, barMaterial, latestMaterial };
 }
 
 function makeShadow() {
@@ -166,18 +142,18 @@ export function mountDataModel(field) {
   const rim = new THREE.DirectionalLight(0xb9f5de, 1.3);
   rim.position.set(4, 3, -4);
   scene.add(rim);
-  const { group, signal, path } = makeDataStack();
+  const { group, columns, chartFloor, barMaterial, latestMaterial } = makeDataStack();
+  const heights = Array(columns.length).fill(0.001);
   const shadow = makeShadow();
   scene.add(group, shadow);
 
   const camera = new THREE.OrthographicCamera(-4, 4, 3, -3, 0.1, 60);
   camera.position.set(5.7, 6.45, 8.8);
-  camera.lookAt(0, 0, 0);
+  camera.lookAt(0, 0.36, 0);
   group.rotation.y = -0.23;
-  const goal = { yaw: -0.23, pitch: 0, trace: 0 };
+  const goal = { yaw: -0.23, pitch: 0 };
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   let frame = 0;
-  let trace = 0;
   let drag = null;
   let lost = false;
   let ready = false;
@@ -199,19 +175,21 @@ export function mountDataModel(field) {
     const ease = reduce.matches ? 1 : 0.19;
     group.rotation.y = THREE.MathUtils.lerp(group.rotation.y, goal.yaw, ease);
     group.rotation.x = THREE.MathUtils.lerp(group.rotation.x, goal.pitch, ease);
-    trace = THREE.MathUtils.lerp(trace, goal.trace, ease);
     shadow.rotation.z = -group.rotation.y * 0.45;
 
-    if (signal.visible) {
-      path.getPoint(trace, signal.position);
-      signal.position.y += 0.083;
-    }
+    let updatingColumns = false;
+    columns.forEach((bar, index) => {
+      if (!bar.visible) return;
+      bar.scale.y = THREE.MathUtils.lerp(bar.scale.y, heights[index], ease);
+      bar.position.y = chartFloor + bar.scale.y / 2;
+      if (Math.abs(bar.scale.y - heights[index]) > 0.001) updatingColumns = true;
+    });
 
     renderer.render(scene, camera);
     if (!ready) showModel(true);
     if (Math.abs(group.rotation.y - goal.yaw) > 0.001 ||
         Math.abs(group.rotation.x - goal.pitch) > 0.001 ||
-        Math.abs(trace - goal.trace) > 0.001) invalidate();
+        updatingColumns) invalidate();
   }
 
   function resize() {
@@ -249,12 +227,6 @@ export function mountDataModel(field) {
     drag = null;
     field.removeAttribute('data-dragging');
   });
-  field.addEventListener('trace-step', ({ detail }) => {
-    if (detail < 0) trace = 0;
-    signal.visible = detail >= 0;
-    goal.trace = Math.min(1, Math.max(0, detail / 3));
-    invalidate();
-  });
   canvas.addEventListener('webglcontextlost', event => {
     event.preventDefault();
     lost = true;
@@ -272,4 +244,13 @@ export function mountDataModel(field) {
 
   new ResizeObserver(resize).observe(visual);
   resize();
+
+  return measurements => {
+    columns.forEach((bar, index) => {
+      bar.visible = index < measurements.length;
+      heights[index] = Math.max((measurements[index] || 0) * 1.26, 0.001);
+      bar.material = index === measurements.length - 1 ? latestMaterial : barMaterial;
+    });
+    invalidate();
+  };
 }
