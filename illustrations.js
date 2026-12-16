@@ -255,40 +255,12 @@ function bot({box,circle},t) {
   for (let k=0;k<3;k++) box(99+side+7*k,29+sin(t*5+k)*2,3,3,ink);
 }
 
-function weather(b) {
-  b.sky('#282658','#7e90bb');
-  b.circle(141,40,19,'#ffd977');
-  b.hills(88,'#536493',3);
-  b.city(110);
-  b.hills(116,'#243358',0);
-  b.tree(36,118,ink,'#5c7792');
-  b.tree(183,124,ink,'#5c7792');
-  b.box(0,124,216,20,ink);
-}
-
-function shower({box,circle,cloud},t) {
-  const x = 94+14*sin(t*.72);
-  for (let i=0;i<40;i++) {
-    const y = frac(t*1.4+noise(i));
-    box(x-29+noise(i+47)*70-y*8,63+y*56,1,3,'#a4dcfa');
-  }
-  cloud(19+sin(t)*7,42,'#918abd');
-  cloud(164+cos(t*.5)*10,70,'#918abd');
-  circle(x-14,53,14,'#c6bfeb');
-  circle(x+4,46,21,'#fff2df');
-  circle(x+25,53,14,'#dedbf6');
-  box(x-22,52,54,14,'#dedbf6');
-  box(x-28,63,64,4,'#acaedb');
-  for (let i=0;i<9;i++) box(49+i*14,117+noise(i)*6,3+round(sin(i+t*3)*2),1,'#838dc0');
-}
-
 const scenes = {
   schoolix: [b => campus(b,false), (b,t) => vehicle(b,t,false)],
   medibill: [b => campus(b,true), (b,t) => vehicle(b,t,true)],
   gridsignal: [grid, turbines],
   'supabase-backup-manager': [archive, diskette],
   telcobot: [telecom, bot],
-  weather: [weather, shower],
 };
 
 export function illustration(canvas) {
