@@ -150,16 +150,38 @@ button { font: inherit; }
   border-radius: 16px;
   background: #e9f6ef;
 }
-.field-image img {
+.field-visual, .field-image img, .data-model {
   display: block;
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+}
+.field-image img {
   object-fit: cover;
   object-position: 50% 50%;
   transform: scale(1.05);
 }
+.data-model { visibility: hidden; touch-action: pan-y; }
+[data-model-ready] .data-model { visibility: visible; cursor: grab; }
+[data-model-ready][data-dragging] .data-model { cursor: grabbing; }
+[data-model-ready] img { visibility: hidden; }
+.field-rotate {
+  position: absolute;
+  z-index: 3;
+  top: 11px;
+  right: 11px;
+  min-height: 44px;
+  padding: 5px 10px;
+  border: 1px solid #cbe2d8;
+  border-radius: 8px;
+  background: #fbfffcf2;
+  color: var(--mint-deep);
+  font-size: 12px;
+  font-weight: 610;
+  cursor: pointer;
+}
+.field-rotate:hover { background: #eaf6ef; }
 .field-axis {
   position: absolute;
   z-index: 2;

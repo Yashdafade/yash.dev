@@ -12,18 +12,21 @@ if (view === 'resume') {
   setupTrace();
   setupProjectLinks();
   setupMotion();
+  loadDataModel();
 }
 
 function setupTrace() {
   const trigger = document.querySelector('.trace-control');
   const steps = Array.from(document.querySelectorAll('.trace-steps li'));
   const sweep = document.querySelector('.field-sweep');
+  const field = sweep.parentElement;
   const status = document.querySelector('#trace-status');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let run;
 
   function showStep(activeStep) {
     steps.forEach((step, index) => step.toggleAttribute('data-stage', index <= activeStep));
+    field.dispatchEvent(new CustomEvent('trace-step', { detail: activeStep }));
   }
 
   function finish() {
@@ -59,6 +62,21 @@ function setupTrace() {
     showStep(steps.length - 1);
     finish();
   });
+}
+
+function loadDataModel() {
+  const field = document.querySelector('.field-image');
+  const visible = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    visible.disconnect();
+
+    import('./data-model.js').then(({ mountDataModel }) => {
+      mountDataModel(field);
+    }).catch(() => {
+      // The still image is already visible if the 3D renderer cannot load.
+    });
+  }, { rootMargin: '80px' });
+  visible.observe(field);
 }
 
 function setupProjectLinks() {
@@ -107,9 +125,9 @@ function setupMotion() {
     lenis.on('scroll', ScrollTrigger.update);
 
     const field = document.querySelector('.field-image');
-    const image = field.querySelector('img');
-    gsap.fromTo(image, { scale: 1.05 }, {
-      scale: 1.17,
+    const visual = field.querySelector('.field-visual');
+    gsap.fromTo(visual, { scale: 1 }, {
+      scale: 1.1,
       ease: 'none',
       scrollTrigger: {
         trigger: field,
@@ -119,11 +137,11 @@ function setupMotion() {
       },
     });
 
-    const imageX = gsap.quickTo(image, 'x', { duration: 0.38, ease: 'power3.out' });
-    const imageY = gsap.quickTo(image, 'y', { duration: 0.38, ease: 'power3.out' });
+    const imageX = gsap.quickTo(visual, 'x', { duration: 0.38, ease: 'power3.out' });
+    const imageY = gsap.quickTo(visual, 'y', { duration: 0.38, ease: 'power3.out' });
 
     function moveImage(event) {
-      if (event.pointerType !== 'mouse') return;
+      if (event.pointerType !== 'mouse' || field.hasAttribute('data-model-ready')) return;
       const bounds = field.getBoundingClientRect();
       imageX((0.5 - (event.clientX - bounds.left) / bounds.width) * 14);
       imageY((0.5 - (event.clientY - bounds.top) / bounds.height) * 14);
