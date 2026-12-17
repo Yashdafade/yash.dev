@@ -188,6 +188,7 @@ h3 { font-size: clamp(24px, 2.2vw, 34px); line-height: 1.16; letter-spacing: -.0
   background: var(--peach);
   box-shadow: 0 0 0 4px var(--night), 0 0 0 6px #89add6;
 }
+.career h4 { font-size: 1.05em; margin: 1.3em 0 .35em; color: var(--cream); }
 .career h3 { color: var(--cream); }
 .date { padding-top: 4px; }
 .place { margin-top: 6px; }

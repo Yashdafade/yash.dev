@@ -23,6 +23,7 @@ h3, dt, .focus { font-size: inherit; font-weight: 700; }
 .resume-sheet header { margin-bottom: 16px; }
 .resume-entry { display: flex; align-items: baseline; justify-content: space-between; gap: 2px 10px; flex-wrap: wrap; }
 .resume-entry p, dd { color: #413956; }
+.resume-sheet h4 { font-size: 1em; margin: .6em 0 0; }
 .resume-entry p { font-size: .92em; }
 ul { margin: 5px 0 0; padding-left: 18px; }
 dl > div + div { margin-top: 16px; }
